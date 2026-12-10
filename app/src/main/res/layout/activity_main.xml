@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Holt Drop on the TV. Sizes are the HoltDrop-Main.svg mockup's (960×540 dp). -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:fillViewport="true">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <!-- The big Holt "h", cut off by the left and bottom edges; a bit larger than the
+             mockup, grown from the bottom-left corner. -->
+        <ImageView
+            android:id="@+id/mark"
+            android:layout_width="257dp"
+            android:layout_height="227dp"
+            android:layout_gravity="bottom|start"
+            android:importantForAccessibility="no"
+            android:scaleType="fitXY"
+            android:scaleX="1.15"
+            android:scaleY="1.15"
+            android:src="@drawable/bg_mark"
+            android:transformPivotX="0dp"
+            android:transformPivotY="227dp" />
+
+        <LinearLayout
+            android:id="@+id/root_row"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="horizontal"
+            android:paddingStart="58dp"
+            android:paddingTop="40dp"
+            android:paddingEnd="40dp"
+            android:paddingBottom="40dp">
+
+            <!-- Left: name, tagline, details -->
+            <LinearLayout
+                android:id="@+id/left_col"
+                android:layout_width="360dp"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Holt.Text"
+                    android:text="@string/app_name"
+                    android:textSize="36sp" />
+
+                <TextView
+                    style="@style/Holt.Text"
+                    android:layout_width="280dp"
+                    android:layout_marginTop="9dp"
+                    android:lineHeight="24dp"
+                    android:text="@string/tagline" />
+
+                <Space
+                    android:layout_width="1dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:minHeight="24dp" />
+
+                <TextView
+                    android:id="@+id/details"
+                    style="@style/Holt.Text"
+                    android:layout_width="match_parent"
+                    android:fontFamily="monospace"
+                    android:lineHeight="20dp"
+                    android:textColor="@color/holt_details"
+                    android:textSize="14sp" />
+
+                <Button
+                    android:id="@+id/licenses"
+                    style="@style/Holt.Pill"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/licenses" />
+            </LinearLayout>
+
+            <!-- Right: settings and tools -->
+            <LinearLayout
+                android:id="@+id/right_col"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Holt.Caption"
+                    android:layout_marginTop="3dp"
+                    android:text="@string/preview_caption" />
+
+                <!-- How the TV looks in a phone's Quick Share sheet; OK renames it. -->
+                <LinearLayout
+                    android:id="@+id/preview_chip"
+                    style="@style/Holt.Setting"
+                    android:layout_marginTop="14dp">
+
+                    <ImageView
+                        style="@style/Holt.SettingIcon"
+                        android:src="@drawable/ic_tv" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:duplicateParentState="true"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/preview_name"
+                            style="@style/Holt.SettingTitle" />
+
+                        <TextView
+                            style="@style/Holt.SettingSub"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/preview_sub" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    style="@style/Holt.Caption"
+                    android:layout_marginTop="22dp"
+                    android:text="@string/receiving_caption" />
+
+                <!-- When to ask before receiving; OK opens the choices. -->
+                <LinearLayout
+                    android:id="@+id/ask_row"
+                    style="@style/Holt.Setting"
+                    android:layout_marginTop="14dp">
+
+                    <ImageView
+                        style="@style/Holt.SettingIcon"
+                        android:src="@drawable/ic_upload" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:duplicateParentState="true"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/ask_title"
+                            style="@style/Holt.SettingTitle" />
+
+                        <TextView
+                            android:id="@+id/ask_sub"
+                            style="@style/Holt.SettingSub"
+                            android:layout_marginTop="2dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <Space
+                    android:layout_width="1dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:minHeight="28dp" />
+
+                <!-- Troubleshooting -->
+                <LinearLayout
+                    android:id="@+id/tools_row"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/ble_toggle"
+                        style="@style/Holt.Pill" />
+
+                    <Button
+                        android:id="@+id/test_open"
+                        style="@style/Holt.Pill"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/test_open" />
+
+                    <Button
+                        android:id="@+id/overlay_settings"
+                        style="@style/Holt.Pill"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/overlay_settings" />
+
+                    <Button
+                        android:id="@+id/restart"
+                        style="@style/Holt.Pill"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/restart" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+</ScrollView>

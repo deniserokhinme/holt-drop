@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The big Holt "h" cut off by the left and bottom edges: only the on-screen part of the
+     mockup's path (x 0…257, y 313…540 on the 960×540 screen), so the view sits at bottom|start. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="257dp"
+    android:height="227dp"
+    android:viewportWidth="257"
+    android:viewportHeight="227">
+    <group android:translateX="0" android:translateY="-313">
+        <path
+            android:fillColor="@color/holt_accent"
+            android:pathData="M65.6897 396.234C53.569 396.234 80.7586 457.194 139.069 567H37.5173L-56.8276 371.615L-85 313H-0.482758L56.8448 432.185H59.4655C38.5 384.511 65.0345 365.363 98.7759 363.8C168.879 360.283 195.414 430.622 257 567H155.448C107.293 459.929 78.4655 396.234 65.6897 396.234Z" />
+    </group>
+</vector>

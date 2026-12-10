@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Lavender only when the focused row is also the checked one. -->
+    <item android:color="@color/holt_on_focus" android:state_focused="true" android:state_activated="true" />
+    <item android:color="@color/holt_sheet_text" />
+</selector>

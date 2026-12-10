@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Holt brand (from art/*.svg) and the TV screen design (HoltDrop-*.svg mockups). -->
+    <color name="holt_bg">#FF1E1E2E</color>
+    <color name="holt_screen">#FF14151D</color>
+    <color name="holt_scrim">#F214151D</color>
+    <color name="holt_sheet">#FF1F1F25</color>
+    <color name="holt_card">#668F8F9F</color>
+    <color name="holt_option_focus">#668F8F9F</color>
+    <color name="holt_pill">#CC8F8F9F</color>
+    <color name="holt_outline">#66C4C7C5</color>
+    <color name="holt_accent">#FF7287FD</color>
+    <color name="holt_accent_light">#FFB4BEFE</color>
+    <color name="holt_focus">#FFBAC3FF</color>
+    <color name="holt_on_focus">#FF001A7E</color>
+    <color name="holt_on_focus_muted">#CC001A7E</color>
+    <color name="holt_on_accent">#FFFBFCFF</color>
+    <color name="holt_text">#FFEFF1F6</color>
+    <color name="holt_text_soft">#CCEFF1F6</color>
+    <color name="holt_card_text">#FFE3E3E3</color>
+    <color name="holt_card_muted">#CCE3E3E3</color>
+    <color name="holt_sheet_text">#FFE4E1E9</color>
+    <color name="holt_sheet_soft">#CCE4E1E9</color>
+    <color name="holt_sheet_muted">#99E4E1E9</color>
+    <color name="holt_details">#B3FFFFFF</color>
+    <color name="holt_muted">#FF9A9CB8</color>
+</resources>

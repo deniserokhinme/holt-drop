@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No outlines: focus shows as a lighter, lavender-tinted fill (and the lift animation). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape>
+            <corners android:radius="999dp" />
+            <solid android:color="#597287FD" />
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape>
+            <corners android:radius="999dp" />
+            <solid android:color="#597287FD" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <corners android:radius="999dp" />
+            <solid android:color="#22FFFFFF" />
+        </shape>
+    </item>
+</selector>

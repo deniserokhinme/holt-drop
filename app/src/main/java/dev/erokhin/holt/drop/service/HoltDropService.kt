@@ -1,0 +1,200 @@
+package dev.erokhin.holt.drop.service
+
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.Service
+import android.bluetooth.BluetoothAdapter
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.content.pm.ServiceInfo
+import android.net.nsd.NsdManager
+import android.net.wifi.WifiManager
+import android.os.Build
+import android.os.Handler
+import android.os.IBinder
+import android.os.Looper
+import android.util.Log
+import androidx.core.app.NotificationCompat
+import androidx.core.app.ServiceCompat
+import androidx.core.content.ContextCompat
+import dev.erokhin.holt.drop.Prefs
+import dev.erokhin.holt.drop.R
+import dev.erokhin.holt.drop.Status
+import dev.erokhin.holt.drop.TAG
+import dev.erokhin.holt.drop.ble.BleReceiver
+import dev.erokhin.holt.drop.consent.ConsentRegistry
+import dev.erokhin.holt.drop.debugLog
+import dev.erokhin.holt.drop.quickshare.QuickShareServer
+import java.io.File
+
+/**
+ * The always-on receiver. Runs a [QuickShareServer] and makes it visible to phones:
+ * over mDNS on the network ([MdnsAnnouncer]) and over Bluetooth LE ([BleReceiver]).
+ * [StayVisible] brings both back after network changes and standby.
+ */
+class HoltDropService : Service() {
+
+    private val main = Handler(Looper.getMainLooper())
+    private var server: QuickShareServer? = null
+    private var multicastLock: WifiManager.MulticastLock? = null
+
+    private val incoming by lazy { IncomingHandler(this, main) }
+    private val mdns by lazy {
+        MdnsAnnouncer(
+            getSystemService(NsdManager::class.java)!!,
+            main,
+            onRegistered = { name -> Status.update { it.copy(mdnsName = name) } },
+            onFailed = { error -> Status.update { it.copy(error = error) } },
+        )
+    }
+    private val ble by lazy {
+        BleReceiver(
+            this,
+            onStatus = { s -> Status.update { it.copy(ble = s) } },
+            // A phone connected over Bluetooth: same receiver, different transport.
+            onConnection = { transport -> server?.accept(transport) ?: transport.close() },
+            log = debugLog,
+        )
+    }
+    private val stayVisible by lazy { StayVisible(this, main, ::restartReceiver, ::checkHealth) }
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    override fun onCreate() {
+        super.onCreate()
+        startInForeground()
+        startReceiver()
+        stayVisible.start()
+        ContextCompat.registerReceiver(
+            this, bluetoothState, IntentFilter(BluetoothAdapter.ACTION_STATE_CHANGED), ContextCompat.RECEIVER_EXPORTED,
+        )
+    }
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (intent?.action == ACTION_RESTART) restartReceiver("requested")
+        return START_STICKY
+    }
+
+    override fun onDestroy() {
+        stayVisible.stop()
+        runCatching { unregisterReceiver(bluetoothState) }
+        stopReceiver()
+        Status.update { it.copy(running = false) }
+        super.onDestroy()
+    }
+
+    private fun startInForeground() {
+        val nm = getSystemService(NotificationManager::class.java)!!
+        nm.createNotificationChannel(
+            NotificationChannel(CHANNEL_ID, getString(R.string.app_name), NotificationManager.IMPORTANCE_LOW),
+        )
+        val notification = NotificationCompat.Builder(this, CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_stat_holt)
+            .setContentTitle(getString(R.string.app_name))
+            .setContentText(getString(R.string.notification_ready))
+            .setOngoing(true)
+            .build()
+        val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE else 0
+        ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, type)
+    }
+
+    // region Receiver
+
+    private fun startReceiver() {
+        val name = Prefs.deviceName(this)
+        val wifi = applicationContext.getSystemService(WifiManager::class.java)!!
+        multicastLock = wifi.createMulticastLock("holt-drop-mdns").apply {
+            setReferenceCounted(false)
+            acquire()
+        }
+        val qs = QuickShareServer(
+            deviceName = name,
+            listener = incoming,
+            downloadDir = File(cacheDir, "received"),
+            log = debugLog,
+            endpointId = Prefs.endpointId(this),
+            endpointRandom = Prefs.endpointRandom(this),
+        )
+        try {
+            val port = try {
+                qs.start(Prefs.port(this))
+            } catch (e: java.net.BindException) {
+                qs.start(0) // the old port is taken: any will do
+            }
+            Prefs.setPort(this, port)
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to start Quick Share receiver", e)
+            Status.update { it.copy(running = false, error = e.toString()) }
+            return
+        }
+        server = qs
+        Status.update { it.copy(running = true, port = qs.port, endpointId = qs.endpointId, error = null) }
+        mdns.announce(qs.advertisement)
+        // Bluetooth: phones find the TV within seconds, and can send with their Wi-Fi off.
+        if (Prefs.bleBeacon(this)) startBle(qs) else Status.update { it.copy(ble = "off") }
+    }
+
+    private fun startBle(qs: QuickShareServer) = ble.start(qs.endpointId, qs.endpointInfoBytes)
+
+    /** The TV's Bluetooth was switched on or off: follow it right away, not at the next health check. */
+    private val bluetoothState = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (!Prefs.bleBeacon(context)) return
+            when (intent.getIntExtra(BluetoothAdapter.EXTRA_STATE, BluetoothAdapter.ERROR)) {
+                BluetoothAdapter.STATE_ON -> server?.let(::startBle)
+                BluetoothAdapter.STATE_TURNING_OFF, BluetoothAdapter.STATE_OFF -> {
+                    ble.stop()
+                    Status.update { it.copy(ble = "Bluetooth off") }
+                }
+            }
+        }
+    }
+
+    private fun stopReceiver() {
+        mdns.withdraw()
+        ble.stop()
+        server?.stop()
+        server = null
+        multicastLock?.let { if (it.isHeld) it.release() }
+        multicastLock = null
+    }
+
+    private fun restartReceiver(reason: String) {
+        if (ConsentRegistry.hasPending()) return // don't cut a transfer that is waiting for OK
+        Log.i(TAG, "re-announcing ($reason)")
+        stopReceiver()
+        startReceiver()
+    }
+
+    /** Every few minutes: bring back whatever went missing. */
+    private fun checkHealth() {
+        val qs = server
+        when {
+            qs == null || mdns.lost || Status.current.error != null -> restartReceiver("watchdog")
+            // Bluetooth was off, or the stack dropped us: try again.
+            Prefs.bleBeacon(this) && Status.current.ble != BleReceiver.ADVERTISING && ble.missingPermissions().isEmpty() -> startBle(qs)
+        }
+    }
+
+    // endregion
+
+    companion object {
+        private const val CHANNEL_ID = "receiver"
+        private const val NOTIFICATION_ID = 1
+        private const val ACTION_RESTART = "dev.erokhin.holt.drop.RESTART"
+
+        fun start(context: Context) {
+            ContextCompat.startForegroundService(context, Intent(context, HoltDropService::class.java))
+        }
+
+        /** Re-reads the settings (name, Bluetooth) and announces the TV again. */
+        fun restart(context: Context) {
+            ContextCompat.startForegroundService(
+                context,
+                Intent(context, HoltDropService::class.java).setAction(ACTION_RESTART),
+            )
+        }
+    }
+}

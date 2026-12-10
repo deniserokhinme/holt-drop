@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The licence name on a card: a pill that stays readable on the card and on its focus colour. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape><corners android:radius="999dp" /><solid android:color="#1F001A7E" /></shape>
+    </item>
+    <item>
+        <shape><corners android:radius="999dp" /><solid android:color="#1FFFFFFF" /></shape>
+    </item>
+</selector>

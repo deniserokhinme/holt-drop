@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One card in Licenses: name and licence on top, what it is for underneath. OK opens the text. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Holt.Setting"
+    android:layout_width="0dp"
+    android:layout_height="64dp"
+    android:layout_weight="1"
+    android:gravity="center_vertical"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:duplicateParentState="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/license_name"
+            style="@style/Holt.SettingTitle"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/license_badge"
+            style="@style/Holt.SettingSub"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_license_badge"
+            android:paddingStart="8dp"
+            android:paddingTop="2dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="2dp"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/license_what"
+        style="@style/Holt.SettingSub"
+        android:layout_width="match_parent"
+        android:layout_marginTop="4dp" />
+</LinearLayout>

@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Receiving" (HoltDrop-Receiving_*.svg): the check marks the current choice; the focused row is
+     grey, or lavender when it's the checked one. OK checks the row and closes, Back cancels. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/holt_scrim">
+
+    <LinearLayout
+        android:layout_width="420dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_sheet"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:elevation="8dp"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            style="@style/Holt.SheetTitle"
+            android:text="@string/receiving_title" />
+
+        <TextView
+            style="@style/Holt.SheetHint"
+            android:layout_marginBottom="26dp"
+            android:text="@string/receiving_hint" />
+
+        <LinearLayout
+            android:id="@+id/option_every_time"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="0dp"
+            android:background="@drawable/bg_option"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:stateListAnimator="@animator/focus_lift_option">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:duplicateParentState="true"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_radio"
+                android:tint="@color/option_radio" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:duplicateParentState="true"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Holt.OptionTitle"
+                    android:text="@string/ask_every_time" />
+
+                <TextView
+                    style="@style/Holt.OptionSub"
+                    android:text="@string/ask_every_time_sub" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/option_saved"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_option"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:stateListAnimator="@animator/focus_lift_option">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:duplicateParentState="true"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_radio"
+                android:tint="@color/option_radio" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:duplicateParentState="true"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Holt.OptionTitle"
+                    android:text="@string/ask_saved" />
+
+                <TextView
+                    style="@style/Holt.OptionSub"
+                    android:text="@string/ask_saved_sub" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/option_never"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_option"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:stateListAnimator="@animator/focus_lift_option">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:duplicateParentState="true"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_radio"
+                android:tint="@color/option_radio" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:duplicateParentState="true"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Holt.OptionTitle"
+                    android:text="@string/ask_never" />
+
+                <TextView
+                    style="@style/Holt.OptionSub"
+                    android:text="@string/ask_never_sub" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/option_off"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_option"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:stateListAnimator="@animator/focus_lift_option">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:duplicateParentState="true"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_radio"
+                android:tint="@color/option_radio" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:duplicateParentState="true"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Holt.OptionTitle"
+                    android:text="@string/ask_off" />
+
+                <TextView
+                    style="@style/Holt.OptionSub"
+                    android:text="@string/ask_off_sub" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Only shown when there are devices saved with "Always from …". -->
+        <Button
+            android:id="@+id/forget_saved"
+            style="@style/Holt.Pill.Filled"
+            android:layout_marginTop="16dp" />
+    </LinearLayout>
+</FrameLayout>

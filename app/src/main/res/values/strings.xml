@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Holt Drop</string>
+    <string name="notification_ready">Ready to receive via Quick Share</string>
+    <string name="test_open">Test Link</string>
+    <string name="overlay_settings">Overlay</string>
+    <string name="overlay_settings_missing">This TV hides that screen. Use: adb shell appops set dev.erokhin.holt.drop SYSTEM_ALERT_WINDOW allow</string>
+    <string name="restart">Restart receiver</string>
+    <string name="consent_title">Receive from %1$s?</string>
+    <string name="consent_pin">PIN %1$s — the same code is shown on the sender</string>
+    <string name="accept">Accept once</string>
+    <string name="reject">Decline</string>
+    <string name="no_app_to_open">No app can open %1$s</string>
+    <string name="text_copied">Text copied — paste it into a field</string>
+    <string name="tagline">Send links and files from any phone straight to your TV using Quick Share</string>
+    <string name="save">Save</string>
+    <string name="name_saved">Saved. Phones show the new name in a few seconds.</string>
+    <string name="details">Details:</string>
+    <string name="preview_caption">How phones see this TV  (press OK to edit)</string>
+    <string name="preview_sub">Quick Share</string>
+    <string name="always_from">Always from %1$s</string>
+    <string name="trusted_forgotten">Pairs forgotten — every device will ask again</string>
+    <string name="ble_on">Bluetooth: On</string>
+    <string name="ble_off">Bluetooth: Off</string>
+    <string name="ble_tv_off">Bluetooth: Off on TV</string>
+    <string name="ble_settings_missing">Turn Bluetooth on in the TV settings</string>
+    <string name="rename_title">Name this TV</string>
+    <string name="rename_hint">This name appears when phones search for your TV</string>
+    <string name="cancel">Cancel</string>
+    <string name="close">Close</string>
+    <string name="licenses">Licenses</string>
+    <string name="licenses_title">Licenses</string>
+    <string name="licenses_hint">Holt Drop %1$s is open source under the MIT License. Press OK on a card to read its licence.</string>
+    <string name="license_keys">▲ ▼ scroll · Back close</string>
+
+    <string name="receiving_caption">Receiving (press OK to edit)</string>
+    <string name="receiving_title">Receiving</string>
+    <string name="receiving_hint">OK — apply, Back — cancel</string>
+    <string name="ask_every_time">Ask every time</string>
+    <string name="ask_every_time_sub">You will get a prompt before anything is received</string>
+    <string name="ask_saved">Saved devices only</string>
+    <string name="ask_saved_sub">Known devices send freely, new ones ask first</string>
+    <string name="ask_never">Never ask</string>
+    <string name="ask_never_sub">Anything sent from your network opens right away</string>
+    <string name="ask_off">Off</string>
+    <string name="ask_off_sub">This TV won\'t accept incoming files or links</string>
+    <string name="forget_saved">Forget saved devices (%1$d)</string>
+</resources>

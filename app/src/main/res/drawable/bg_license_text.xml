@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The licence text box; an accent border while it has focus (▲ ▼ scroll it). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape>
+            <corners android:radius="12dp" />
+            <solid android:color="@color/holt_screen" />
+            <stroke android:width="2dp" android:color="@color/holt_accent" />
+        </shape>
+    </item>
+    <item>
+        <shape><corners android:radius="12dp" /><solid android:color="@color/holt_screen" /></shape>
+    </item>
+</selector>

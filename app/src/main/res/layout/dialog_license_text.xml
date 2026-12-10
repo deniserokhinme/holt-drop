@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One licence in full, over the cards. ▲ ▼ scroll, Back closes. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/holt_scrim">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginStart="48dp"
+        android:layout_marginTop="28dp"
+        android:layout_marginEnd="48dp"
+        android:layout_marginBottom="28dp"
+        android:background="@drawable/bg_sheet"
+        android:elevation="8dp"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:id="@+id/license_title"
+            style="@style/Holt.Text"
+            android:textColor="@color/holt_sheet_text"
+            android:textSize="20sp" />
+
+        <TextView
+            android:id="@+id/license_meta"
+            style="@style/Holt.Text"
+            android:layout_marginTop="6dp"
+            android:lineHeight="18dp"
+            android:textColor="@color/holt_sheet_muted"
+            android:textSize="12sp" />
+
+        <ScrollView
+            android:id="@+id/license_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="14dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_license_text"
+            android:clipChildren="true"
+            android:clipToPadding="true"
+            android:focusable="true"
+            android:padding="2dp"
+            android:scrollbars="none">
+
+            <TextView
+                android:id="@+id/license_text"
+                style="@style/Holt.Text"
+                android:layout_width="match_parent"
+                android:fontFamily="monospace"
+                android:includeFontPadding="true"
+                android:lineHeight="16dp"
+                android:paddingStart="18dp"
+                android:paddingTop="14dp"
+                android:paddingEnd="18dp"
+                android:paddingBottom="14dp"
+                android:textColor="@color/holt_sheet_soft"
+                android:textSize="11sp" />
+        </ScrollView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/Holt.Text"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="@string/license_keys"
+                android:textColor="@color/holt_sheet_muted"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/license_close"
+                style="@style/Holt.Pill.Filled"
+                android:text="@string/close" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>
