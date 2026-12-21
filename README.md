@@ -25,6 +25,7 @@ YouTube, a page in [Holt Web](https://github.com/deniserokhinme/holt-web), a pho
 ## Features
 - **Quick Share** from Android phones and tablets (Samsung, Pixel, …): no app on the phone.
 - **LocalSend** from iPhone, Mac, Windows and Linux: the TV appears in the app by itself.
+  LocalSend is free and open source: [localsend.org](https://localsend.org).
 - **Bluetooth**: phones find the TV within seconds, and can send with their Wi-Fi off.
 - **Links open in their app** (YouTube, Netflix, …), otherwise in Holt Web or the browser;
   text goes to the TV's clipboard; files open with the TV's default app.
