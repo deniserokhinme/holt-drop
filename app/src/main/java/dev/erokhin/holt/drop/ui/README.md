@@ -15,14 +15,20 @@ Holt Drop has a tile on the Google TV home screen. Its screen:
 
   **Forget saved devices (N)** at the bottom removes every "Always from …"; those devices ask again.
 - **Details** (bottom left): the Quick Share TCP port, the mDNS name, LocalSend's port; below them
-  what's wrong, if anything (receiver not running, overlay not allowed, the last error).
+  what's wrong, if anything (receiver not running, `setup: … missing`, the last error).
 - **Update to …** appears next to Settings when a new version is out: see [Updates](../update/README.md).
 - **⚙ Settings** (bottom right) opens a sheet (`SettingsDialog`, built on `Sheet`):
+  - **Setup** (`SetupDialog`): the permissions Holt Drop needs, each with a line on why and
+    whether it's *Allowed*: Display over other apps, Install updates, Keep running in standby,
+    Bluetooth. OK opens the TV's own setting
+    (Back comes back, the row updates), or asks with the Android dialog (Bluetooth). Where the TV
+    has no such setting (an empty stub counts as none), the adb command is shown instead. Opens
+    by itself on the first start if something is missing;
   - **Language**: see [Languages](#languages);
   - **Bluetooth**: on / off, or off on the TV ([Bluetooth](../ble/README.md));
   - **Updates**: check now, or install the new version ([Updates](../update/README.md));
-  - **Troubleshooting**: **Test link**, **Overlay** (allowed or not; OK opens the system setting),
-    **Restart receiver**, and all the Details lines with the version and Bluetooth
+  - **Troubleshooting**: **Test link**, **Restart receiver**, and all the Details lines with the
+    version and Bluetooth
     ([Troubleshooting](../../../../../../../../README.md#troubleshooting));
   - **Licenses**: a card for everything built into the app; OK on a card opens the full licence.
 

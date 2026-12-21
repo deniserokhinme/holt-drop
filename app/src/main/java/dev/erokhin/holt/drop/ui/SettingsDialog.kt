@@ -1,6 +1,5 @@
 package dev.erokhin.holt.drop.ui
 
-import android.provider.Settings
 import dev.erokhin.holt.drop.Prefs
 import dev.erokhin.holt.drop.R
 import dev.erokhin.holt.drop.Status
@@ -14,10 +13,11 @@ import dev.erokhin.holt.drop.update.Updater
  * The gear on the main screen: what's set once and rarely touched. Each row shows its current value
  * and follows changes while open ([MainActivity] calls the refreshers it registers).
  *
+ * - Setup → [SetupDialog]: the permissions, done or how many are left
  * - Language → [LanguageDialog]
  * - Bluetooth → on / off (or turns the TV's Bluetooth on)
  * - Updates → check now, or the update window when there's a new version
- * - Troubleshooting → test link, overlay permission, restart, the receiver's details
+ * - Troubleshooting → test link, restart, the receiver's details
  * - Licenses → [LicensesDialog]
  */
 internal object SettingsDialog {
@@ -25,6 +25,7 @@ internal object SettingsDialog {
     fun show(activity: MainActivity) {
         val sheet = Sheet(activity, activity.getString(R.string.settings), activity.getString(R.string.settings_hint))
 
+        val setup = sheet.row { SetupDialog.show(activity) }
         val language = sheet.row { LanguageDialog.show(activity) { sheet.dismiss(); activity.languageChanged() } }
         val bluetooth = sheet.row { activity.toggleBluetooth() }
         val updates = sheet.row { activity.onUpdatesPressed() }
@@ -32,6 +33,7 @@ internal object SettingsDialog {
         val licenses = sheet.row { LicensesDialog.show(activity) }
 
         fun refresh() {
+            setup.set(activity.getString(R.string.setup), SetupDialog.summary(activity))
             val chosen = Languages.chosen(activity)
             language.set(
                 activity.getString(R.string.language_title),
@@ -62,16 +64,10 @@ internal object SettingsDialog {
         val sheet = Sheet(activity, activity.getString(R.string.troubleshooting), activity.getString(R.string.settings_hint))
         sheet.row { Opener.openText(activity, "https://example.com", TextKind.URL) }
             .set(activity.getString(R.string.test_open), activity.getString(R.string.test_open_sub))
-        val overlay = sheet.row { activity.openOverlaySettings() }
         sheet.row { HoltDropService.restart(activity) }
             .set(activity.getString(R.string.restart), activity.getString(R.string.restart_sub))
 
         fun refresh() {
-            val allowed = Settings.canDrawOverlays(activity)
-            overlay.set(
-                activity.getString(R.string.overlay_title),
-                activity.getString(if (allowed) R.string.overlay_allowed else R.string.overlay_missing),
-            )
             sheet.details(activity.details(Status.current, everything = true))
         }
         follow(activity, sheet, ::refresh)
@@ -79,7 +75,7 @@ internal object SettingsDialog {
     }
 
     /** Fills the rows now and again whenever the screen's state changes, until the sheet closes. */
-    private fun follow(activity: MainActivity, sheet: Sheet, refresh: () -> Unit) {
+    internal fun follow(activity: MainActivity, sheet: Sheet, refresh: () -> Unit) {
         refresh()
         activity.sheets += refresh
         sheet.dialog.setOnDismissListener { activity.sheets -= refresh }

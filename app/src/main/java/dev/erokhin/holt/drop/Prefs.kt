@@ -88,6 +88,13 @@ object Prefs {
 
     fun setLanguage(context: Context, code: String) = prefs(context).edit().putString(KEY_LANGUAGE, code).commit()
 
+    private const val KEY_SETUP_SHOWN = "setup_shown"
+
+    /** The Setup sheet opened by itself once (first start with something missing); later only from Settings. */
+    fun setupShown(context: Context): Boolean = prefs(context).getBoolean(KEY_SETUP_SHOWN, false)
+
+    fun setSetupShown(context: Context) = prefs(context).edit().putBoolean(KEY_SETUP_SHOWN, true).apply()
+
     private const val KEY_AUTO_UPDATE = "auto_update"
     private const val KEY_LAST_UPDATE_CHECK = "last_update_check"
     private const val KEY_RELAUNCH = "relaunch_after_update"

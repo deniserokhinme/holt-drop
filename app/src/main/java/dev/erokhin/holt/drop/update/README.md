@@ -16,9 +16,10 @@ Holt Drop updates itself from the [GitHub releases](https://github.com/deniserok
   Android asks whether Holt Drop may update itself. That prompt only appears on the Holt Drop
   screen (the button says **Update to …**), never over whatever is playing. After that, updates go
   without asking (Android 12+).
-- **Check for updates** on the screen asks right away; **Update to …** opens the window with
-  what's new, the progress, and the Auto-update switch.
+- **Settings → Updates** asks right away; **Update to …** (next to Settings, and in Settings →
+  Updates) opens the window with what's new (the release notes), the progress, and the
+  Auto-update switch.
 - After an update started from the screen, Holt Drop opens again (`service/BootReceiver.kt`).
 
-Needs the "install unknown apps" permission ([setup step 5](../../../../../../../../README.md#install-on-the-tv)).
+Needs the "install unknown apps" permission: Settings → Setup → Install updates ([Install on the TV](../../../../../../../../README.md#install-on-the-tv)).
 How releases are made: [the workflows](../../../../../../../../../.github/workflows/README.md).

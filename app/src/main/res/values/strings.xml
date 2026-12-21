@@ -2,7 +2,6 @@
 <resources>
     <string name="app_name" translatable="false">Holt Drop</string>
     <string name="notification_ready">Ready to receive via Quick Share and LocalSend</string>
-    <string name="overlay_settings_missing">This TV hides that screen. Use: adb shell appops set dev.erokhin.holt.drop SYSTEM_ALERT_WINDOW allow</string>
     <string name="consent_title">Receive from %1$s?</string>
     <string name="consent_pin">PIN %1$s — the same code is shown on the sender</string>
     <string name="accept">Accept once</string>
@@ -67,15 +66,33 @@
     <string name="updates_sub_manual">Version %1$s · auto-update off</string>
     <string name="updates_sub_available">%1$s is out: OK to update</string>
     <string name="troubleshooting">Troubleshooting</string>
-    <string name="troubleshooting_sub">Test link, permissions, restart, details</string>
+    <string name="troubleshooting_sub">Test link, restart, details</string>
     <string name="licenses_sub">Holt Drop and what it\'s built with</string>
     <string name="test_open">Test link</string>
     <string name="test_open_sub">Opens example.com: checks that links open on the TV</string>
-    <string name="overlay_title">Display over other apps</string>
-    <string name="overlay_allowed">Allowed</string>
-    <string name="overlay_missing">Not allowed: links and the prompt can\'t open from the background</string>
     <string name="restart">Restart receiver</string>
     <string name="restart_sub">Announces the TV to phones again</string>
+
+    <!-- Setup: the permissions, from the app instead of adb -->
+    <string name="setup">Setup</string>
+    <string name="setup_hint">What Holt Drop needs from the TV. OK opens the TV\'s setting, Back comes back here.</string>
+    <string name="setup_sub_done">Everything is allowed</string>
+    <plurals name="setup_left">
+        <item quantity="one">%d step left</item>
+        <item quantity="other">%d steps left</item>
+    </plurals>
+    <string name="overlay_title">Display over other apps</string>
+    <string name="install_title">Install updates</string>
+    <string name="battery_title">Keep running in standby</string>
+    <string name="overlay_why">So links and the prompt open over other apps</string>
+    <string name="install_why">So Holt Drop can install its new versions by itself</string>
+    <string name="battery_why">So the TV doesn\'t put Holt Drop to sleep in a long standby</string>
+    <string name="bluetooth_why">So phones find the TV within seconds</string>
+    <string name="step_allowed">Allowed</string>
+    <string name="step_open">Not allowed yet: OK opens the TV\'s setting</string>
+    <string name="step_ask">Not allowed yet: OK asks</string>
+    <string name="step_adb">On this TV only via adb (below)</string>
+    <string name="setup_adb">From a computer, with adb connected to the TV:</string>
 
     <string name="receiving_caption">Receiving (press OK to edit)</string>
     <string name="receiving_title">Receiving</string>

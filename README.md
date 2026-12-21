@@ -31,6 +31,8 @@ YouTube, a page in [Holt Web](https://github.com/deniserokhinme/holt-web), a pho
 - **You decide what comes in**: ask every time, only for new devices, never, or receiving off.
   "Always from …" remembers a device.
 - **Your name for the TV**, as phones show it.
+- **Set up on the TV**: Holt Drop walks you through its permissions; adb only where a TV has no
+  setting for one.
 - **English, German and Polish**: the TV's language by default.
 - **Updates itself** from the GitHub releases.
 - **Stays visible**: re-announces itself after standby and network changes, starts on boot.

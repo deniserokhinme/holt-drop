@@ -17,28 +17,28 @@ Each document lives next to the code it describes.
 - [Code structure](src/main/java/dev/erokhin/holt/drop/README.md) — what each part does, and how the languages work.
 
 ## Install on the TV
-1. Developer options → Network debugging (or Wireless debugging) on the TV, then connect:
-   `adb connect <tv-ip>:5555` (or pair from Android Studio's device manager).
-2. Install the APK from the [latest release](https://github.com/deniserokhinme/holt-drop/releases/latest):
-   `adb install -r holt-drop-<version>.apk` (or, for development, **Run** in Android Studio).
-   Open Holt Drop once: that starts the receiver; after that it starts by itself on boot and after updates.
-3. **Allow opening things from the background**. Without this, links and the prompt are silently
-   blocked unless Holt Drop happens to be on screen:
+1. **Install the APK** from the [latest release](https://github.com/deniserokhinme/holt-drop/releases/latest),
+   either with adb (Developer options → Network debugging on the TV, then
+   `adb connect <tv-ip>:5555` and `adb install -r holt-drop-<version>.apk`), or without a computer:
+   a downloader app on the TV (e.g. *Downloader*) or a file manager and a USB stick.
+2. **Open Holt Drop and follow Setup.** It opens by itself the first time and lists what Holt Drop
+   needs; OK on a row opens the TV's own setting, Back comes back and the row turns to *Allowed*:
+   - **Display over other apps**: without it, links and the prompt are silently blocked unless
+     Holt Drop happens to be on screen;
+   - **Install updates**: Holt Drop installs its new versions itself ([Updates](src/main/java/dev/erokhin/holt/drop/update/README.md));
+   - **Keep running in standby**: no battery optimisation, so a long standby doesn't put it to sleep;
+   - **Bluetooth**: the usual Android dialog.
+
+   Later: Settings → Setup, and Details on the main screen says `setup: … missing` until all is done.
+   After the first start, the receiver starts by itself on boot and after updates.
+3. **Where the TV has no setting for it**, Setup shows the adb command instead. Most Google TVs
+   have no battery-optimisation screen, for example. All of them, for reference:
    ```bash
    adb shell appops set dev.erokhin.holt.drop SYSTEM_ALERT_WINDOW allow
-   ```
-   (On some TVs: Settings → Apps → Special app access → Display over other apps → Holt Drop.)
-   Details on the Holt Drop screen should then no longer say `overlay: not allowed`.
-4. **Keep it awake**: exempt it from battery optimisation so the TV doesn't put it to sleep:
-   ```bash
+   adb shell appops set dev.erokhin.holt.drop REQUEST_INSTALL_PACKAGES allow
    adb shell dumpsys deviceidle whitelist +dev.erokhin.holt.drop
    ```
-5. **Allow updates**: Holt Drop installs its new versions itself ([Updates](src/main/java/dev/erokhin/holt/drop/update/README.md)):
-   ```bash
-   adb shell appops set dev.erokhin.holt.drop REQUEST_INSTALL_PACKAGES allow
-   ```
-   (Or Settings → Apps → Special app access → Install unknown apps → Holt Drop.)
-6. Optional: remove leftovers of older builds, e.g. `adb uninstall dev.couch.browser`.
+4. Optional: remove leftovers of older builds, e.g. `adb uninstall dev.couch.browser`.
 
 A debug build (Android Studio **Run**) is signed with a different key than the releases, so
 switching between the two needs `adb uninstall dev.erokhin.holt.drop` (settings are lost).
@@ -88,9 +88,9 @@ Log: `adb logcat -s HoltDrop` (or Android Studio's Logcat filtered by `package:d
 
 | Symptom | Cause / fix |
 | --- | --- |
-| Phone sends, log says `Opened … (VIEW)`, but nothing appears on the TV | Background start blocked: grant `SYSTEM_ALERT_WINDOW` (setup step 3). |
+| Phone sends, log says `Opened … (VIEW)`, but nothing appears on the TV | Background start blocked: Settings → Setup → **Display over other apps** (or the adb line in [Install](#install-on-the-tv) step 3). |
 | One device sees the TV, another doesn't | That device is on another network: guest Wi-Fi, a different band/SSID, or mobile data. Router "client isolation" also hides it. On Samsung, update Google Play services and Quick Share; on old One UI (before ~6.1) look for a separate "Nearby Share"/Google Quick Share entry in the share sheet. Keep the share sheet open 10–15 s or toggle Wi-Fi. |
-| TV disappears after a while | Check Details: *receiver: not running* → the system killed it (do setup step 4); running but mDNS empty → the record dropped (the watchdog re-announces within 5 min, or Settings → Troubleshooting → Restart receiver). |
+| TV disappears after a while | Check Details: *receiver: not running* → the system killed it (Settings → Setup → **Keep running in standby**, or its adb line); running but mDNS empty → the record dropped (the watchdog re-announces within 5 min, or Settings → Troubleshooting → Restart receiver). |
 | LocalSend doesn't list the TV | Same network? Details should say `LocalSend port 53317`; `off: …` means the port is taken (by a LocalSend app on the TV itself, for example). Use **Send to IP** in LocalSend with the TV's address. |
 | A YouTube/Netflix link opens in Holt Web | Logcat `Apps for <url>: []` means no installed app claims that link. Holt Drop needs `QUERY_ALL_PACKAGES` (in the manifest) to see apps that declare links with specific hosts. |
 | TV appears twice | A stale mDNS record from an earlier build/run; reboot the TV once. |

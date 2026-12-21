@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="notification_ready">Gotowy do odbioru przez Quick Share i LocalSend</string>
-    <string name="overlay_settings_missing">Ten telewizor ukrywa ten ekran. Użyj: adb shell appops set dev.erokhin.holt.drop SYSTEM_ALERT_WINDOW allow</string>
     <string name="consent_title">Odebrać od %1$s?</string>
     <string name="consent_pin">PIN %1$s – ten sam kod widać na urządzeniu wysyłającym</string>
     <string name="accept">Przyjmij raz</string>
@@ -61,15 +60,34 @@
     <string name="updates_sub_manual">Wersja %1$s · autoaktualizacja wył.</string>
     <string name="updates_sub_available">Jest %1$s: OK, by zaktualizować</string>
     <string name="troubleshooting">Rozwiązywanie problemów</string>
-    <string name="troubleshooting_sub">Link testowy, uprawnienia, restart, szczegóły</string>
+    <string name="troubleshooting_sub">Link testowy, restart, szczegóły</string>
     <string name="licenses_sub">Holt Drop i to, z czego jest zbudowany</string>
     <string name="test_open">Link testowy</string>
     <string name="test_open_sub">Otwiera example.com: sprawdza, czy linki otwierają się na telewizorze</string>
-    <string name="overlay_title">Wyświetlanie nad innymi aplikacjami</string>
-    <string name="overlay_allowed">Dozwolone</string>
-    <string name="overlay_missing">Brak zgody: linki i pytanie nie otworzą się w tle</string>
     <string name="restart">Uruchom odbiornik ponownie</string>
     <string name="restart_sub">Ogłasza telewizor telefonom od nowa</string>
+
+    <string name="setup">Konfiguracja</string>
+    <string name="setup_hint">Czego Holt Drop potrzebuje od telewizora. OK otwiera ustawienie, Wstecz wraca tutaj.</string>
+    <string name="setup_sub_done">Wszystko dozwolone</string>
+    <plurals name="setup_left">
+        <item quantity="one">Został %d krok</item>
+        <item quantity="few">Zostały %d kroki</item>
+        <item quantity="many">Zostało %d kroków</item>
+        <item quantity="other">Zostało %d kroku</item>
+    </plurals>
+    <string name="overlay_title">Wyświetlanie nad innymi aplikacjami</string>
+    <string name="install_title">Instalowanie aktualizacji</string>
+    <string name="battery_title">Działanie w trybie czuwania</string>
+    <string name="overlay_why">Żeby linki i pytanie otwierały się nad innymi aplikacjami</string>
+    <string name="install_why">Żeby Holt Drop sam instalował nowe wersje</string>
+    <string name="battery_why">Żeby telewizor nie usypiał Holt Drop w długim czuwaniu</string>
+    <string name="bluetooth_why">Żeby telefony znajdowały telewizor w kilka sekund</string>
+    <string name="step_allowed">Dozwolone</string>
+    <string name="step_open">Jeszcze niedozwolone: OK otwiera ustawienie</string>
+    <string name="step_ask">Jeszcze niedozwolone: OK zapyta</string>
+    <string name="step_adb">Na tym telewizorze tylko przez adb (poniżej)</string>
+    <string name="setup_adb">Na komputerze, z adb połączonym z telewizorem:</string>
 
     <string name="receiving_caption">Odbieranie (OK, by edytować)</string>
     <string name="receiving_title">Odbieranie</string>

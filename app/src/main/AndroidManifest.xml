@@ -10,9 +10,14 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!-- Lets the service open links/prompts from the background (grant via adb appops). -->
+    <!-- Lets the service open links/prompts from the background (Settings → Setup, or adb appops). -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Setup asks to stay out of battery optimisation (a receiver must stay reachable); not on Play. -->
+    <uses-permission
+        android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+        xmlns:tools="http://schemas.android.com/tools"
+        tools:ignore="BatteryLife" />
     <!--
         To find the app made for a link (YouTube for youtu.be, …). Apps declare their links with
         specific hosts, which <queries> can't cover generically. Fine for a sideloaded app.

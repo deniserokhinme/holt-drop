@@ -7,7 +7,6 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
 import android.view.View
@@ -67,7 +66,8 @@ class MainActivity : Activity() {
         preview.requestFocus()
 
         HoltDropService.start(this)
-        if (Prefs.bleBeacon(this)) askForBluetooth()
+        // First start: the Setup sheet (it asks for Bluetooth too), otherwise just Bluetooth.
+        if (!SetupDialog.showIfNeeded(this) && Prefs.bleBeacon(this)) askForBluetooth()
     }
 
     override fun onResume() {
@@ -75,6 +75,8 @@ class MainActivity : Activity() {
         Status.observe(statusListener)
         Updater.observe(updateListener)
         Updater.screenVisible = true
+        // Back from a system setting (Setup): show what changed.
+        render(Status.current)
     }
 
     override fun onPause() {
@@ -138,7 +140,7 @@ class MainActivity : Activity() {
     }
 
     /** Android 12+ asks the user for Bluetooth advertising; once allowed, re-announce. */
-    private fun askForBluetooth() {
+    internal fun askForBluetooth() {
         val missing = BleReceiver.PERMISSIONS.filter { checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
         if (missing.isNotEmpty()) requestPermissions(missing.toTypedArray(), REQUEST_BLUETOOTH)
     }
@@ -146,6 +148,7 @@ class MainActivity : Activity() {
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == REQUEST_BLUETOOTH) HoltDropService.restart(this)
+        render(Status.current)
     }
 
     /** A newer version known: its window. Otherwise ask GitHub now. */
@@ -155,15 +158,6 @@ class MainActivity : Activity() {
         } else {
             manualCheck = true
             Updater.check(manual = true)
-        }
-    }
-
-    internal fun openOverlaySettings() {
-        try {
-            startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
-        } catch (e: Exception) {
-            // Many TV builds hide this screen; adb is the reliable way.
-            Toast.makeText(this, R.string.overlay_settings_missing, Toast.LENGTH_LONG).show()
         }
     }
 
@@ -191,7 +185,8 @@ class MainActivity : Activity() {
         appendLine("LocalSend ${status.localSend ?: "not running"}")
         if (everything) appendLine("Bluetooth ${status.ble ?: "-"}")
         if (!status.running) appendLine("receiver: not running")
-        if (!Settings.canDrawOverlays(this@MainActivity)) appendLine("overlay: not allowed")
+        SetupDialog.missing(this@MainActivity).takeIf { it.isNotEmpty() }
+            ?.let { appendLine("setup: ${it.joinToString()} missing") }
         status.error?.let { append("error: ").appendLine(it) }
     }.trimEnd()
 
