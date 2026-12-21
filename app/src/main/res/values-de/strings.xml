@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notification_ready">Bereit zum Empfangen über Quick Share und LocalSend</string>
+    <string name="test_open">Testlink</string>
+    <string name="overlay_settings">Overlay</string>
+    <string name="overlay_settings_missing">Dieser Fernseher blendet die Einstellung aus. Nutze: adb shell appops set dev.erokhin.holt.drop SYSTEM_ALERT_WINDOW allow</string>
+    <string name="restart">Neu starten</string>
+    <string name="consent_title">Von %1$s empfangen?</string>
+    <string name="consent_pin">PIN %1$s – derselbe Code steht auf dem sendenden Gerät</string>
+    <string name="accept">Einmal annehmen</string>
+    <string name="reject">Ablehnen</string>
+    <string name="no_app_to_open">Keine App kann %1$s öffnen</string>
+    <string name="text_copied">Text kopiert – füge ihn in ein Feld ein</string>
+    <string name="tagline">Sende Links und Dateien von jedem Handy direkt an deinen Fernseher – mit Quick Share oder LocalSend</string>
+    <string name="save">Speichern</string>
+    <string name="name_saved">Gespeichert. Handys zeigen den neuen Namen in ein paar Sekunden.</string>
+    <string name="details">Details:</string>
+    <string name="preview_caption">So sehen Handys diesen Fernseher  (OK zum Bearbeiten)</string>
+    <string name="always_from">Immer von %1$s</string>
+    <string name="trusted_forgotten">Geräte vergessen – jedes Gerät fragt wieder</string>
+    <string name="ble_on">Bluetooth: An</string>
+    <string name="ble_off">Bluetooth: Aus</string>
+    <string name="ble_tv_off">Bluetooth: am TV aus</string>
+    <string name="ble_settings_missing">Schalte Bluetooth in den Einstellungen des Fernsehers ein</string>
+    <string name="rename_title">Diesen Fernseher benennen</string>
+    <string name="rename_hint">Unter diesem Namen finden Handys deinen Fernseher</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="close">Schließen</string>
+    <string name="licenses">Lizenzen</string>
+    <string name="licenses_title">Open-Source-Lizenzen</string>
+    <string name="licenses_hint">Holt Drop %1$s ist Open Source unter der MIT-Lizenz. Drücke OK auf einer Karte, um die Lizenz zu lesen.</string>
+    <string name="update_check">Nach Updates suchen</string>
+    <string name="update_checking">Wird geprüft…</string>
+    <string name="update_available">Update auf %1$s</string>
+    <string name="update_latest">Du hast die neueste Version (%1$s)</string>
+    <string name="update_sub">Du hast %1$s%2$s</string>
+    <string name="update_go">Aktualisieren</string>
+    <string name="update_retry">Nochmal versuchen</string>
+    <string name="update_later">Später</string>
+    <string name="update_auto_on">Auto-Update: An</string>
+    <string name="update_auto_off">Auto-Update: Aus</string>
+    <string name="update_keeps">Name, Einstellungen und gespeicherte Geräte bleiben erhalten.</string>
+    <string name="update_downloading">Wird geladen… %1$d %%</string>
+    <string name="update_installing">Wird installiert… Holt Drop startet neu.</string>
+    <string name="update_confirm">Android möchte das Update bestätigt haben. Drücke „Aktualisieren“.</string>
+    <string name="license_keys">▲ ▼ scrollen · Zurück schließt</string>
+    <string name="update_no_connection">GitHub ist nicht erreichbar. Prüfe die Internetverbindung des Fernsehers.</string>
+    <string name="update_download_failed">Der Download ist fehlgeschlagen</string>
+    <string name="update_damaged">Der Download ist beschädigt. Versuch es nochmal.</string>
+    <string name="update_not_started">Die Installation konnte nicht starten</string>
+    <string name="update_install_failed">Android konnte das Update nicht installieren</string>
+
+    <string name="kind_text">Text</string>
+    <string name="kind_url">Link</string>
+    <string name="kind_address">Adresse</string>
+    <string name="kind_phone">Telefonnummer</string>
+
+    <string name="language">Sprache</string>
+    <string name="language_title">Sprache</string>
+    <string name="language_system">Sprache des Fernsehers</string>
+
+    <string name="receiving_caption">Empfangen (OK zum Bearbeiten)</string>
+    <string name="receiving_title">Empfangen</string>
+    <string name="receiving_hint">OK – übernehmen, Zurück – abbrechen</string>
+    <string name="ask_every_time">Jedes Mal fragen</string>
+    <string name="ask_every_time_sub">Vor jedem Empfang wirst du gefragt</string>
+    <string name="ask_saved">Nur gespeicherte Geräte</string>
+    <string name="ask_saved_sub">Bekannte Geräte senden einfach, neue fragen zuerst</string>
+    <string name="ask_never">Nie fragen</string>
+    <string name="ask_never_sub">Alles aus deinem Netzwerk öffnet sich sofort</string>
+    <string name="ask_off">Aus</string>
+    <string name="ask_off_sub">Dieser Fernseher nimmt keine Dateien oder Links an</string>
+    <string name="forget_saved">Gespeicherte Geräte vergessen (%1$d)</string>
+</resources>

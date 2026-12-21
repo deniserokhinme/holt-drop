@@ -81,6 +81,13 @@ object Prefs {
 
     fun setPort(context: Context, port: Int) = prefs(context).edit().putInt(KEY_PORT, port).apply()
 
+    private const val KEY_LANGUAGE = "language"
+
+    /** The app's language: a code (en, de, pl), or "" to follow the TV. See [dev.erokhin.holt.drop.i18n.Languages]. */
+    fun language(context: Context): String = prefs(context).getString(KEY_LANGUAGE, "") ?: ""
+
+    fun setLanguage(context: Context, code: String) = prefs(context).edit().putString(KEY_LANGUAGE, code).commit()
+
     private const val KEY_AUTO_UPDATE = "auto_update"
     private const val KEY_LAST_UPDATE_CHECK = "last_update_check"
     private const val KEY_RELAUNCH = "relaunch_after_update"

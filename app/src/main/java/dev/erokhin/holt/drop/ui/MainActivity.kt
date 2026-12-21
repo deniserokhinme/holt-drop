@@ -4,6 +4,7 @@ import android.app.Activity
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothManager
 import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -18,6 +19,7 @@ import dev.erokhin.holt.drop.Prefs
 import dev.erokhin.holt.drop.R
 import dev.erokhin.holt.drop.Status
 import dev.erokhin.holt.drop.ble.BleReceiver
+import dev.erokhin.holt.drop.i18n.Languages
 import dev.erokhin.holt.drop.opener.Opener
 import dev.erokhin.holt.drop.quickshare.TextKind
 import dev.erokhin.holt.drop.service.HoltDropService
@@ -41,6 +43,8 @@ class MainActivity : Activity() {
     /** "Check for updates" was pressed: say what the check found. */
     private var manualCheck = false
 
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(Languages.wrap(newBase))
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
@@ -58,6 +62,12 @@ class MainActivity : Activity() {
         findViewById<Button>(R.id.test_open).setOnClickListener { Opener.openText(this, "https://example.com", TextKind.URL) }
         findViewById<Button>(R.id.overlay_settings).setOnClickListener { openOverlaySettings() }
         findViewById<Button>(R.id.licenses).setOnClickListener { LicensesDialog.show(this) }
+        findViewById<View>(R.id.language).setOnClickListener {
+            LanguageDialog.show(this) {
+                HoltDropService.languageChanged(this)
+                recreate()
+            }
+        }
         updatesButton = findViewById(R.id.updates)
         updatesButton.setOnClickListener { onUpdatesPressed() }
         Updater.init(this)
@@ -191,7 +201,7 @@ class MainActivity : Activity() {
             appendLine("version ${Updater.current}")
             appendLine("port ${status.port}")
             appendLine("mDNS ${status.mdnsName ?: "not registered yet"}")
-        appendLine("LocalSend ${status.localSend ?: "not running"}")
+            appendLine("LocalSend ${status.localSend ?: "not running"}")
             if (!status.running) appendLine("receiver: not running")
             if (!overlay) appendLine("overlay: not allowed")
             status.error?.let { append("error: ").appendLine(it) }

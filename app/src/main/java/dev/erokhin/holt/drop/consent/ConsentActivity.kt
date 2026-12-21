@@ -9,6 +9,8 @@ import android.widget.Button
 import android.widget.TextView
 import dev.erokhin.holt.drop.Prefs
 import dev.erokhin.holt.drop.R
+import dev.erokhin.holt.drop.i18n.Languages
+import dev.erokhin.holt.drop.quickshare.TextKind
 import dev.erokhin.holt.drop.quickshare.TransferRequest
 import java.lang.ref.WeakReference
 
@@ -17,6 +19,8 @@ class ConsentActivity : Activity() {
 
     private var connectionId: String? = null
     private var decided = false
+
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(Languages.wrap(newBase))
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -68,9 +72,17 @@ class ConsentActivity : Activity() {
     }
 
     private fun describe(request: TransferRequest): String = buildString {
-        request.texts.forEach { appendLine("${it.kind.name.lowercase()}: ${it.title}") }
+        request.texts.forEach { appendLine("${getString(it.kind.label)}: ${it.title}") }
         request.files.forEach { appendLine("${it.name} — ${formatSize(it.size)} (${it.mimeType})") }
     }.trim()
+
+    private val TextKind.label: Int
+        get() = when (this) {
+            TextKind.TEXT -> R.string.kind_text
+            TextKind.URL -> R.string.kind_url
+            TextKind.ADDRESS -> R.string.kind_address
+            TextKind.PHONE_NUMBER -> R.string.kind_phone
+        }
 
     private fun formatSize(bytes: Long): String = when {
         bytes >= 1 shl 30 -> String.format("%.1f GB", bytes / (1 shl 30).toDouble())

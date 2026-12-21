@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notification_ready">Gotowy do odbioru przez Quick Share i LocalSend</string>
+    <string name="test_open">Link testowy</string>
+    <string name="overlay_settings">Nakładka</string>
+    <string name="overlay_settings_missing">Ten telewizor ukrywa ten ekran. Użyj: adb shell appops set dev.erokhin.holt.drop SYSTEM_ALERT_WINDOW allow</string>
+    <string name="restart">Restart</string>
+    <string name="consent_title">Odebrać od %1$s?</string>
+    <string name="consent_pin">PIN %1$s – ten sam kod widać na urządzeniu wysyłającym</string>
+    <string name="accept">Przyjmij raz</string>
+    <string name="reject">Odrzuć</string>
+    <string name="no_app_to_open">Żadna aplikacja nie otworzy %1$s</string>
+    <string name="text_copied">Tekst skopiowany – wklej go w pole</string>
+    <string name="tagline">Wysyłaj linki i pliki z dowolnego telefonu prosto na telewizor przez Quick Share lub LocalSend</string>
+    <string name="save">Zapisz</string>
+    <string name="name_saved">Zapisano. Telefony pokażą nową nazwę za kilka sekund.</string>
+    <string name="details">Szczegóły:</string>
+    <string name="preview_caption">Tak telefony widzą ten telewizor  (OK, by edytować)</string>
+    <string name="always_from">Zawsze od %1$s</string>
+    <string name="trusted_forgotten">Zapomniano urządzenia – każde zapyta ponownie</string>
+    <string name="ble_on">Bluetooth: wł.</string>
+    <string name="ble_off">Bluetooth: wył.</string>
+    <string name="ble_tv_off">Bluetooth: wył. w TV</string>
+    <string name="ble_settings_missing">Włącz Bluetooth w ustawieniach telewizora</string>
+    <string name="rename_title">Nazwij ten telewizor</string>
+    <string name="rename_hint">Pod tą nazwą telefony znajdą twój telewizor</string>
+    <string name="cancel">Anuluj</string>
+    <string name="close">Zamknij</string>
+    <string name="licenses">Licencje</string>
+    <string name="licenses_title">Licencje open source</string>
+    <string name="licenses_hint">Holt Drop %1$s to open source na licencji MIT. Naciśnij OK na karcie, by przeczytać licencję.</string>
+    <string name="update_check">Sprawdź aktualizacje</string>
+    <string name="update_checking">Sprawdzanie…</string>
+    <string name="update_available">Aktualizuj do %1$s</string>
+    <string name="update_latest">Masz najnowszą wersję (%1$s)</string>
+    <string name="update_sub">Masz %1$s%2$s</string>
+    <string name="update_go">Aktualizuj</string>
+    <string name="update_retry">Spróbuj ponownie</string>
+    <string name="update_later">Później</string>
+    <string name="update_auto_on">Autoaktualizacja: wł.</string>
+    <string name="update_auto_off">Autoaktualizacja: wył.</string>
+    <string name="update_keeps">Nazwa, ustawienia i zapisane urządzenia zostają.</string>
+    <string name="update_downloading">Pobieranie… %1$d%%</string>
+    <string name="update_installing">Instalowanie… Holt Drop uruchomi się ponownie.</string>
+    <string name="update_confirm">Android prosi o potwierdzenie aktualizacji. Naciśnij „Aktualizuj”.</string>
+    <string name="license_keys">▲ ▼ przewijanie · Wstecz zamyka</string>
+    <string name="update_no_connection">Nie udało się połączyć z GitHubem. Sprawdź połączenie telewizora z internetem.</string>
+    <string name="update_download_failed">Pobieranie nie powiodło się</string>
+    <string name="update_damaged">Pobrany plik jest uszkodzony. Spróbuj ponownie.</string>
+    <string name="update_not_started">Nie udało się rozpocząć instalacji</string>
+    <string name="update_install_failed">Android nie zainstalował aktualizacji</string>
+
+    <string name="kind_text">Tekst</string>
+    <string name="kind_url">Link</string>
+    <string name="kind_address">Adres</string>
+    <string name="kind_phone">Numer telefonu</string>
+
+    <string name="language">Język</string>
+    <string name="language_title">Język</string>
+    <string name="language_system">Język telewizora</string>
+
+    <string name="receiving_caption">Odbieranie (OK, by edytować)</string>
+    <string name="receiving_title">Odbieranie</string>
+    <string name="receiving_hint">OK – zastosuj, Wstecz – anuluj</string>
+    <string name="ask_every_time">Pytaj za każdym razem</string>
+    <string name="ask_every_time_sub">Przed każdym odbiorem pojawi się pytanie</string>
+    <string name="ask_saved">Tylko zapisane urządzenia</string>
+    <string name="ask_saved_sub">Znane wysyłają od razu, nowe najpierw pytają</string>
+    <string name="ask_never">Nigdy nie pytaj</string>
+    <string name="ask_never_sub">Wszystko z twojej sieci otwiera się od razu</string>
+    <string name="ask_off">Wyłączone</string>
+    <string name="ask_off_sub">Ten telewizor nie przyjmie plików ani linków</string>
+    <string name="forget_saved">Zapomnij zapisane urządzenia (%1$d)</string>
+</resources>

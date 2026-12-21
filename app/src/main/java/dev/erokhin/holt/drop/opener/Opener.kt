@@ -13,6 +13,7 @@ import android.widget.Toast
 import androidx.core.content.FileProvider
 import dev.erokhin.holt.drop.R
 import dev.erokhin.holt.drop.TAG
+import dev.erokhin.holt.drop.i18n.Languages
 import dev.erokhin.holt.drop.quickshare.TextKind
 import java.io.File
 
@@ -53,7 +54,7 @@ object Opener {
     private fun copyText(context: Context, text: String) {
         val clipboard = context.getSystemService(ClipboardManager::class.java)
         clipboard.setPrimaryClip(ClipData.newPlainText("Holt Drop", text))
-        Toast.makeText(context, context.getString(R.string.text_copied), Toast.LENGTH_LONG).show()
+        Toast.makeText(context, Languages.wrap(context).getString(R.string.text_copied), Toast.LENGTH_LONG).show()
     }
 
     private fun openUrl(context: Context, uri: Uri) {
@@ -151,7 +152,7 @@ object Opener {
             context.startActivity(intent)
         } catch (e: ActivityNotFoundException) {
             Log.w(TAG, "No app for $uri ($mimeType)", e)
-            Toast.makeText(context, context.getString(R.string.no_app_to_open, uri.toString()), Toast.LENGTH_LONG).show()
+            Toast.makeText(context, Languages.wrap(context).getString(R.string.no_app_to_open, uri.toString()), Toast.LENGTH_LONG).show()
         }
     }
 }

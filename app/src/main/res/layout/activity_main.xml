@@ -76,7 +76,7 @@
                     android:textColor="@color/holt_details"
                     android:textSize="14sp" />
 
-                <!-- About: updates from GitHub and the licences. -->
+                <!-- About: updates from GitHub, the licences and the app's language. -->
                 <LinearLayout
                     android:id="@+id/about_row"
                     android:layout_width="wrap_content"
@@ -96,6 +96,19 @@
                         style="@style/Holt.Pill"
                         android:layout_marginStart="8dp"
                         android:text="@string/licenses" />
+
+                    <!-- Just the globe: the row has no room for a word in every language. -->
+                    <ImageButton
+                        android:id="@+id/language"
+                        style="@style/Holt.Pill"
+                        android:layout_width="40dp"
+                        android:layout_marginStart="8dp"
+                        android:contentDescription="@string/language"
+                        android:paddingStart="0dp"
+                        android:paddingEnd="0dp"
+                        android:src="@drawable/ic_language"
+                        android:tint="@color/pill_text"
+                        android:tooltipText="@string/language" />
                 </LinearLayout>
             </LinearLayout>
 

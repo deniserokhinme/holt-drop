@@ -26,6 +26,7 @@ import dev.erokhin.holt.drop.TAG
 import dev.erokhin.holt.drop.ble.BleReceiver
 import dev.erokhin.holt.drop.consent.ConsentRegistry
 import dev.erokhin.holt.drop.debugLog
+import dev.erokhin.holt.drop.i18n.Languages
 import dev.erokhin.holt.drop.localsend.LocalSendServer
 import dev.erokhin.holt.drop.quickshare.QuickShareServer
 import dev.erokhin.holt.drop.update.Updater
@@ -65,6 +66,9 @@ class HoltDropService : Service() {
 
     override fun onBind(intent: Intent?): IBinder? = null
 
+    /** Texts in the chosen language (it can change while the service runs: [languageChanged]). */
+    private val texts: Context get() = Languages.wrap(this)
+
     override fun onCreate() {
         super.onCreate()
         startInForeground()
@@ -78,7 +82,10 @@ class HoltDropService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        if (intent?.action == ACTION_RESTART) restartReceiver("requested")
+        when (intent?.action) {
+            ACTION_RESTART -> restartReceiver("requested")
+            ACTION_LANGUAGE -> startInForeground() // the notification in the new language
+        }
         return START_STICKY
     }
 
@@ -93,13 +100,14 @@ class HoltDropService : Service() {
 
     private fun startInForeground() {
         val nm = getSystemService(NotificationManager::class.java)!!
+        val texts = texts
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_ID, getString(R.string.app_name), NotificationManager.IMPORTANCE_LOW),
+            NotificationChannel(CHANNEL_ID, texts.getString(R.string.app_name), NotificationManager.IMPORTANCE_LOW),
         )
         val notification = NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_holt)
-            .setContentTitle(getString(R.string.app_name))
-            .setContentText(getString(R.string.notification_ready))
+            .setContentTitle(texts.getString(R.string.app_name))
+            .setContentText(texts.getString(R.string.notification_ready))
             .setOngoing(true)
             .build()
         val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE else 0
@@ -227,9 +235,18 @@ class HoltDropService : Service() {
         private const val CHANNEL_ID = "receiver"
         private const val NOTIFICATION_ID = 1
         private const val ACTION_RESTART = "dev.erokhin.holt.drop.RESTART"
+        private const val ACTION_LANGUAGE = "dev.erokhin.holt.drop.LANGUAGE"
 
         fun start(context: Context) {
             ContextCompat.startForegroundService(context, Intent(context, HoltDropService::class.java))
+        }
+
+        /** The app's language changed: the notification follows. */
+        fun languageChanged(context: Context) {
+            ContextCompat.startForegroundService(
+                context,
+                Intent(context, HoltDropService::class.java).setAction(ACTION_LANGUAGE),
+            )
         }
 
         /** Re-reads the settings (name, Bluetooth) and announces the TV again. */

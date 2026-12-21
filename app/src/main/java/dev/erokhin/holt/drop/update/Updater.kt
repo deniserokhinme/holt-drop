@@ -14,7 +14,9 @@ import android.util.Log
 import androidx.core.content.ContextCompat
 import androidx.core.content.IntentCompat
 import dev.erokhin.holt.drop.Prefs
+import dev.erokhin.holt.drop.R
 import dev.erokhin.holt.drop.TAG
+import dev.erokhin.holt.drop.i18n.Languages
 import dev.erokhin.holt.drop.consent.ConsentRegistry
 import org.json.JSONObject
 import java.io.File
@@ -335,11 +337,13 @@ object Updater {
     private const val ACTION_INSTALL_STATUS = "dev.erokhin.holt.drop.INSTALL_STATUS"
     private const val DAY = 24 * 60 * 60 * 1000L
 
-    private const val NO_CONNECTION = "Couldn't reach GitHub. Check the TV's internet connection."
-    private const val DOWNLOAD_FAILED = "Download failed"
-    private const val DAMAGED = "The download is damaged. Try again."
-    private const val INSTALL_NOT_STARTED = "Couldn't start the installation"
-    private const val INSTALL_FAILED = "Android didn't install the update"
+    /** Messages in the app's language, made when they happen (also on the download thread). */
+    private fun text(id: Int): String = Languages.wrap(app).getString(id)
+    private val NO_CONNECTION get() = text(R.string.update_no_connection)
+    private val DOWNLOAD_FAILED get() = text(R.string.update_download_failed)
+    private val DAMAGED get() = text(R.string.update_damaged)
+    private val INSTALL_NOT_STARTED get() = text(R.string.update_not_started)
+    private val INSTALL_FAILED get() = text(R.string.update_install_failed)
 
     /** 2026.10.0 is newer than 2026.9.2; "v" and anything after "-" don't count. */
     fun isNewer(candidate: String, installed: String): Boolean {

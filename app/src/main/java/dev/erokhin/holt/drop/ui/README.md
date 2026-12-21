@@ -1,0 +1,45 @@
+[← Documentation](../../../../../../../../README.md)
+
+# The app on the TV
+
+Holt Drop has a tile on the Google TV home screen. Its screen:
+
+- **How phones see this TV**: the name in the phone's Quick Share list (and in LocalSend), as a
+  preview of the entry. OK opens **Name this TV**; Save re-announces the TV, phones see the new
+  name within seconds. An empty name goes back to the TV's own device name.
+- **Receiving**: OK opens the choice
+  - *Ask every time*: every link and file needs your OK on the TV;
+  - *Saved devices only* (default): devices you allowed with **Always from …** send without asking;
+  - *Never ask*: anything sent from your network opens right away;
+  - *Off*: the TV declines everything.
+
+  **Forget saved devices (N)** at the bottom removes every "Always from …"; those devices ask again.
+- **Details**: version, the Quick Share TCP port, the mDNS name, LocalSend's port; below them
+  what's wrong, if anything (receiver not running, overlay not allowed, the last error).
+- **Check for updates** / **Update to …**: see [Updates](../update/README.md). **Licenses**: a card
+  for everything built into the app; OK on a card opens the full licence. **🌐**: the app's language.
+- **Bluetooth: On / Off**, **Test Link**, **Overlay**, **Restart receiver**: troubleshooting
+  ([Bluetooth](../ble/README.md), [Troubleshooting](../../../../../../../../README.md#troubleshooting)).
+
+## The accept prompt
+`consent/ConsentActivity`: "Receive from <device>?", what is being sent (files with their size and
+type, a link or text with its beginning), and for Quick Share the PIN: the same 4 digits are on
+the sender's screen. LocalSend has no PIN, so there's no PIN line. Buttons: **Decline**,
+**Always from <device>** and **Accept once**. Without an answer it declines after 60 seconds.
+
+Saved devices are kept by the name the sender announces (Quick Share gives unknown senders no
+stable ID). Fine on a home network; a device with the same name would also be let through.
+
+## What happens to what arrives
+`opener/Opener.kt`, the same for Quick Share and LocalSend:
+
+| Received | What the TV does |
+| --- | --- |
+| Link (or text that contains a link) | Opens in the **app made for it** if one is installed (YouTube links → YouTube, Netflix → Netflix, …: any non-browser app that claims the link). Otherwise in **Holt Web** if installed (`dev.erokhin.holt.web`), otherwise in the default browser. Google TV's built-in "no browser" stub would swallow plain web links, which is why Holt Web is preferred. |
+| Plain text without a link | Copied to the TV's **clipboard** with a toast. Paste it in Holt Web: the address/search field offers "Paste from clipboard", or hold OK in a page field → Paste. |
+| File | Saved to the app's cache and opened with `ACTION_VIEW` (photo → Holt Web, video → player, APK → installer, …). |
+
+## Languages
+English, Deutsch and Polski. **🌐** opens the choice: *TV language* (the default; English when the
+TV's language isn't one of them) or one of the three, each in its own language. The screen switches
+at once, the notification follows. How it's built: [Code structure → Languages](../README.md#languages).

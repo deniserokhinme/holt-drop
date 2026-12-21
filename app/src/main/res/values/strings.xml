@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Holt Drop</string>
-    <string name="notification_ready">Ready to receive via Quick Share</string>
+    <string name="app_name" translatable="false">Holt Drop</string>
+    <string name="notification_ready">Ready to receive via Quick Share and LocalSend</string>
     <string name="test_open">Test Link</string>
     <string name="overlay_settings">Overlay</string>
     <string name="overlay_settings_missing">This TV hides that screen. Use: adb shell appops set dev.erokhin.holt.drop SYSTEM_ALERT_WINDOW allow</string>
@@ -12,12 +12,12 @@
     <string name="reject">Decline</string>
     <string name="no_app_to_open">No app can open %1$s</string>
     <string name="text_copied">Text copied — paste it into a field</string>
-    <string name="tagline">Send links and files from any phone straight to your TV using Quick Share</string>
+    <string name="tagline">Send links and files from any phone straight to your TV using Quick Share or LocalSend</string>
     <string name="save">Save</string>
     <string name="name_saved">Saved. Phones show the new name in a few seconds.</string>
     <string name="details">Details:</string>
     <string name="preview_caption">How phones see this TV  (press OK to edit)</string>
-    <string name="preview_sub">Quick Share</string>
+    <string name="preview_sub" translatable="false">Quick Share</string>
     <string name="always_from">Always from %1$s</string>
     <string name="trusted_forgotten">Pairs forgotten — every device will ask again</string>
     <string name="ble_on">Bluetooth: On</string>
@@ -35,9 +35,9 @@
     <string name="update_checking">Checking…</string>
     <string name="update_available">Update to %1$s</string>
     <string name="update_latest">You have the latest version (%1$s)</string>
-    <string name="update_title">Holt Drop %1$s</string>
+    <string name="update_title" translatable="false">Holt Drop %1$s</string>
     <string name="update_sub">You have %1$s%2$s</string>
-    <string name="update_size"> · %1$d MB</string>
+    <string name="update_size" translatable="false"> · %1$d MB</string>
     <string name="update_go">Update</string>
     <string name="update_retry">Try again</string>
     <string name="update_later">Later</string>
@@ -48,6 +48,20 @@
     <string name="update_installing">Installing… Holt Drop will restart.</string>
     <string name="update_confirm">Android asks to confirm the update. Press Update.</string>
     <string name="license_keys">▲ ▼ scroll · Back close</string>
+    <string name="update_no_connection">Couldn\'t reach GitHub. Check the TV\'s internet connection.</string>
+    <string name="update_download_failed">Download failed</string>
+    <string name="update_damaged">The download is damaged. Try again.</string>
+    <string name="update_not_started">Couldn\'t start the installation</string>
+    <string name="update_install_failed">Android didn\'t install the update</string>
+
+    <string name="kind_text">Text</string>
+    <string name="kind_url">Link</string>
+    <string name="kind_address">Address</string>
+    <string name="kind_phone">Phone number</string>
+
+    <string name="language">Language</string>
+    <string name="language_title">Language</string>
+    <string name="language_system">TV language</string>
 
     <string name="receiving_caption">Receiving (press OK to edit)</string>
     <string name="receiving_title">Receiving</string>
