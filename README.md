@@ -49,7 +49,8 @@ Holt Drop has a tile on the Google TV home screen. The screen has:
   - *New devices* (default): devices you allowed with **Always from …** send without asking;
   - *Never*: anything sent from your network opens right away.
 - **Forget pairs (N)**: removes every "Always from …" pairing; those devices ask again.
-- **Details**: TCP port, endpoint ID, mDNS name, whether the overlay permission is granted, last error.
+- **Details**: version, TCP port, mDNS name, whether the overlay permission is granted, last error.
+- **Check for updates** / **Update to …**: see [Updates](#updates).
 - **Restart receiver**, **Bluetooth** on/off (see below), **Test link**, **Overlay permission**: troubleshooting.
 - **Licenses**: a card for everything built into the app (name, licence, what it's for);
   OK on a card opens the full licence text.
@@ -64,8 +65,9 @@ Fine on a home network; a device with the same name would also be let through.
 
 1. Developer options → Network debugging on the TV, then connect: `adb connect <tv-ip>:5555`
    (or pair from Android Studio's device manager).
-2. Install: **Run** in Android Studio (or `./gradlew installDebug`). The first start also
-   starts the receiver; after that it starts by itself on boot and after updates.
+2. Install the APK from the [latest release](https://github.com/deniserokhinme/holt-drop/releases/latest):
+   `adb install holt-drop-<version>.apk` (or, for development, **Run** in Android Studio). Open
+   Holt Drop once: that starts the receiver; after that it starts by itself on boot and after updates.
 3. **Allow opening things from the background**. Without this, links and the prompt are
    silently blocked unless Holt Drop happens to be on screen:
    ```
@@ -77,7 +79,15 @@ Fine on a home network; a device with the same name would also be let through.
    ```
    adb shell dumpsys deviceidle whitelist +dev.erokhin.holt.drop
    ```
-5. Optional: remove leftovers of older builds, e.g. `adb uninstall dev.couch.browser`.
+5. **Allow updates**: Holt Drop installs its new versions itself (see [Updates](#updates)):
+   ```
+   adb shell appops set dev.erokhin.holt.drop REQUEST_INSTALL_PACKAGES allow
+   ```
+   (Or Settings → Apps → Special app access → Install unknown apps → Holt Drop.)
+6. Optional: remove leftovers of older builds, e.g. `adb uninstall dev.couch.browser`.
+
+A debug build (Android Studio **Run**) is signed with a different key than the releases, so
+switching between the two needs `adb uninstall dev.erokhin.holt.drop` (settings are lost).
 
 If several devices are connected (TV + emulator), add `-s <serial>` after `adb`
 (the serial is shown in Android Studio / `adb devices`).
@@ -180,9 +190,33 @@ environment variables `HOLT_KEYSTORE` (path to the keystore), `HOLT_KEYSTORE_PAS
 
 **CI**: [`.github/workflows/android.yml`](.github/workflows/android.yml) builds the release APK and
 runs lint on every push to `main` and on pull requests; the APK (`holt-drop-<version>-<sha>.apk`) and
-the lint report are attached to the run. Pushing a `v*` tag (e.g. `v0.1.0`) also publishes a GitHub
+the lint report are attached to the run. Pushing a `v*` tag (e.g. `v2026.1.0`) also publishes a GitHub
 Release with the APK. The repository secrets `HOLT_KEYSTORE_BASE64` (the keystore, base64),
 `HOLT_KEYSTORE_PASSWORD`, `HOLT_KEY_ALIAS` and `HOLT_KEY_PASSWORD` switch it to the release key.
+
+**Versions** are year.minor.patch, as in Holt Web: `2026.1.0`, `2026.1.1`, `2026.2.0`, then `2027.1.0`.
+Only `versionName` in [app/build.gradle.kts](app/build.gradle.kts) is changed; the version code follows
+from it (2026.1.0 → 20260100). A release: bump `versionName`, commit, then
+`git tag v2026.1.1 && git push origin main v2026.1.1`. The tag must match `versionName`.
+
+## Updates
+
+Holt Drop updates itself from the [GitHub releases](https://github.com/deniserokhinme/holt-drop/releases)
+(`update/Updater.kt`, same as Holt Web's updater):
+
+- The service asks GitHub for the latest release once a day (first a couple of minutes after it starts).
+  Nothing about the user is sent: it's a plain request for the latest release.
+- With **Auto-update: On** (the default, switched in the update window) a newer version is downloaded,
+  its SHA-256 checked against the one GitHub publishes, and installed without asking. Not while a
+  phone waits for an OK on the TV; the next check tries again.
+- Android installs it only if it's signed with the same key as the installed app, so settings and
+  saved devices stay, and no other APK can replace Holt Drop.
+- The **first** self-update after installing with adb (or a file manager) needs one confirmation:
+  Android asks whether Holt Drop may update itself. That prompt only appears on the Holt Drop
+  screen (the button says **Update to …**), never over whatever is playing. After that, updates
+  go without asking (Android 12+).
+- **Check for updates** on the screen asks right away; **Update to …** opens the window with
+  what's new, the progress, and the Auto-update switch.
 
 ## Testing
 

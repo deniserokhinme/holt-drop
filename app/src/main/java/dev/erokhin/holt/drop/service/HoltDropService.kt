@@ -27,6 +27,7 @@ import dev.erokhin.holt.drop.ble.BleReceiver
 import dev.erokhin.holt.drop.consent.ConsentRegistry
 import dev.erokhin.holt.drop.debugLog
 import dev.erokhin.holt.drop.quickshare.QuickShareServer
+import dev.erokhin.holt.drop.update.Updater
 import java.io.File
 
 /**
@@ -67,6 +68,8 @@ class HoltDropService : Service() {
         startInForeground()
         startReceiver()
         stayVisible.start()
+        Updater.init(this)
+        main.postDelayed(updateCheck, FIRST_UPDATE_CHECK_MS)
         ContextCompat.registerReceiver(
             this, bluetoothState, IntentFilter(BluetoothAdapter.ACTION_STATE_CHANGED), ContextCompat.RECEIVER_EXPORTED,
         )
@@ -79,6 +82,7 @@ class HoltDropService : Service() {
 
     override fun onDestroy() {
         stayVisible.stop()
+        main.removeCallbacks(updateCheck)
         runCatching { unregisterReceiver(bluetoothState) }
         stopReceiver()
         Status.update { it.copy(running = false) }
@@ -180,7 +184,18 @@ class HoltDropService : Service() {
 
     // endregion
 
+    /** A new version on GitHub? Asked at most once a day ([Updater.checkIfDue]); looked at every few hours. */
+    private val updateCheck = object : Runnable {
+        override fun run() {
+            Updater.checkIfDue()
+            main.postDelayed(this, UPDATE_CHECK_EVERY_MS)
+        }
+    }
+
     companion object {
+        /** Not right at boot: the network may not be up yet. */
+        private const val FIRST_UPDATE_CHECK_MS = 2 * 60 * 1000L
+        private const val UPDATE_CHECK_EVERY_MS = 3 * 60 * 60 * 1000L
         private const val CHANNEL_ID = "receiver"
         private const val NOTIFICATION_ID = 1
         private const val ACTION_RESTART = "dev.erokhin.holt.drop.RESTART"

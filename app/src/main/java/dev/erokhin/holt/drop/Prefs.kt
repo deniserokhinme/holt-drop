@@ -80,6 +80,26 @@ object Prefs {
 
     fun setPort(context: Context, port: Int) = prefs(context).edit().putInt(KEY_PORT, port).apply()
 
+    private const val KEY_AUTO_UPDATE = "auto_update"
+    private const val KEY_LAST_UPDATE_CHECK = "last_update_check"
+    private const val KEY_RELAUNCH = "relaunch_after_update"
+
+    /** Install new versions from GitHub by themselves (checked once a day). */
+    fun autoUpdate(context: Context): Boolean = prefs(context).getBoolean(KEY_AUTO_UPDATE, true)
+
+    fun setAutoUpdate(context: Context, on: Boolean) = prefs(context).edit().putBoolean(KEY_AUTO_UPDATE, on).apply()
+
+    fun lastUpdateCheck(context: Context): Long = prefs(context).getLong(KEY_LAST_UPDATE_CHECK, 0)
+
+    fun setLastUpdateCheck(context: Context, time: Long) =
+        prefs(context).edit().putLong(KEY_LAST_UPDATE_CHECK, time).apply()
+
+    /** The update was started from the Holt Drop screen: open it again afterwards. */
+    fun relaunchAfterUpdate(context: Context): Boolean = prefs(context).getBoolean(KEY_RELAUNCH, false)
+
+    fun setRelaunchAfterUpdate(context: Context, on: Boolean) =
+        prefs(context).edit().putBoolean(KEY_RELAUNCH, on).commit()
+
     /** Stable Quick Share endpoint ID (4 chars), generated once per install. */
     fun endpointId(context: Context): String {
         val prefs = prefs(context)

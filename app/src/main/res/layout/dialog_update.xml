@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Holt Drop 2026.1.1": what's new, progress, Update / Later and the automatic-updates switch. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/holt_scrim">
+
+    <LinearLayout
+        android:layout_width="528dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_sheet"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:elevation="8dp"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:id="@+id/update_title"
+            style="@style/Holt.SheetTitle" />
+
+        <TextView
+            android:id="@+id/update_sub"
+            style="@style/Holt.SheetHint" />
+
+        <TextView
+            android:id="@+id/update_notes"
+            style="@style/Holt.Text"
+            android:layout_width="match_parent"
+            android:layout_marginTop="16dp"
+            android:ellipsize="end"
+            android:lineHeight="20dp"
+            android:maxLines="8"
+            android:textColor="@color/holt_sheet_soft"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/update_status"
+            style="@style/Holt.Text"
+            android:layout_width="match_parent"
+            android:layout_marginTop="16dp"
+            android:lineHeight="20dp"
+            android:textColor="@color/holt_sheet_text"
+            android:textSize="14sp" />
+
+        <ProgressBar
+            android:id="@+id/update_progress"
+            style="@android:style/Widget.Material.ProgressBar.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            android:layout_marginTop="8dp"
+            android:max="100"
+            android:progressTint="@color/holt_accent"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/update_go"
+                style="@style/Holt.Pill.Filled"
+                android:text="@string/update_go" />
+
+            <Button
+                android:id="@+id/update_later"
+                style="@style/Holt.Pill.Filled"
+                android:layout_marginStart="12dp"
+                android:text="@string/update_later" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <Button
+                android:id="@+id/update_auto"
+                style="@style/Holt.Pill" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

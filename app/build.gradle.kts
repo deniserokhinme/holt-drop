@@ -3,6 +3,16 @@ plugins {
     id("com.google.protobuf")
 }
 
+/**
+ * Versions are year.minor.patch, as in Holt Web: 2026.1.0, 2026.1.1, 2026.2.0, then 2027.1.0.
+ * The version code follows from it (2026.1.0 → 20260100), so only versionName is ever changed.
+ */
+fun versionCodeOf(name: String): Int {
+    val (year, minor, patch) = name.split('.').map(String::toInt)
+    require(minor in 0..99 && patch in 0..99) { "minor and patch go up to 99: $name" }
+    return year * 10000 + minor * 100 + patch
+}
+
 android {
     namespace = "dev.erokhin.holt.drop"
     // Same platform as Holt Web.
@@ -16,8 +26,8 @@ android {
         applicationId = "dev.erokhin.holt.drop"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionName = "2026.1.0"
+        versionCode = versionCodeOf(versionName!!)
     }
 
     // Release key from the environment (CI secrets, or exported locally): HOLT_KEYSTORE is the

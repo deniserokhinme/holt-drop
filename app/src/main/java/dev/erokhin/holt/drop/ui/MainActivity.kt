@@ -21,6 +21,7 @@ import dev.erokhin.holt.drop.ble.BleReceiver
 import dev.erokhin.holt.drop.opener.Opener
 import dev.erokhin.holt.drop.quickshare.TextKind
 import dev.erokhin.holt.drop.service.HoltDropService
+import dev.erokhin.holt.drop.update.Updater
 
 /**
  * The Holt Drop screen on the TV: how phones see the TV (OK renames it), receiving (ask every
@@ -33,7 +34,12 @@ class MainActivity : Activity() {
     private lateinit var askTitle: TextView
     private lateinit var askSub: TextView
     private lateinit var bleButton: Button
+    private lateinit var updatesButton: Button
     private val statusListener: (Status.Snapshot) -> Unit = { render(it) }
+    private val updateListener: (Updater.State) -> Unit = { renderUpdate(it) }
+
+    /** "Check for updates" was pressed: say what the check found. */
+    private var manualCheck = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -52,6 +58,9 @@ class MainActivity : Activity() {
         findViewById<Button>(R.id.test_open).setOnClickListener { Opener.openText(this, "https://example.com", TextKind.URL) }
         findViewById<Button>(R.id.overlay_settings).setOnClickListener { openOverlaySettings() }
         findViewById<Button>(R.id.licenses).setOnClickListener { LicensesDialog.show(this) }
+        updatesButton = findViewById(R.id.updates)
+        updatesButton.setOnClickListener { onUpdatesPressed() }
+        Updater.init(this)
 
         if (resources.configuration.screenWidthDp < WIDE_DP) stackForNarrowScreen()
         showName()
@@ -64,10 +73,14 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         Status.observe(statusListener)
+        Updater.observe(updateListener)
+        Updater.screenVisible = true
     }
 
     override fun onPause() {
         Status.remove(statusListener)
+        Updater.remove(updateListener)
+        Updater.screenVisible = false
         super.onPause()
     }
 
@@ -135,6 +148,16 @@ class MainActivity : Activity() {
         if (requestCode == REQUEST_BLUETOOTH) HoltDropService.restart(this)
     }
 
+    /** A newer version known: its window. Otherwise ask GitHub now. */
+    private fun onUpdatesPressed() {
+        if (Updater.release != null && Updater.state !is Updater.State.Failed) {
+            UpdateDialog.show(this)
+        } else {
+            manualCheck = true
+            Updater.check(manual = true)
+        }
+    }
+
     private fun openOverlaySettings() {
         try {
             startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
@@ -165,12 +188,38 @@ class MainActivity : Activity() {
         // Two quiet lines normally; problems are added under them.
         details.text = buildString {
             appendLine(getString(R.string.details))
+            appendLine("version ${Updater.current}")
             appendLine("port ${status.port}")
             appendLine("mDNS ${status.mdnsName ?: "not registered yet"}")
             if (!status.running) appendLine("receiver: not running")
             if (!overlay) appendLine("overlay: not allowed")
             status.error?.let { append("error: ").appendLine(it) }
         }.trimEnd()
+    }
+
+    private fun renderUpdate(state: Updater.State) {
+        val release = Updater.release
+        updatesButton.text = when {
+            state is Updater.State.Checking -> getString(R.string.update_checking)
+            release != null && state !is Updater.State.Failed -> getString(R.string.update_available, release.version)
+            else -> getString(R.string.update_check)
+        }
+        if (!manualCheck) return
+        when (state) {
+            is Updater.State.Available -> {
+                manualCheck = false
+                UpdateDialog.show(this)
+            }
+            is Updater.State.UpToDate -> {
+                manualCheck = false
+                Toast.makeText(this, getString(R.string.update_latest, Updater.current), Toast.LENGTH_SHORT).show()
+            }
+            is Updater.State.Failed -> {
+                manualCheck = false
+                Toast.makeText(this, state.message, Toast.LENGTH_LONG).show()
+            }
+            else -> Unit
+        }
     }
 
     private val Prefs.Ask.label: Int

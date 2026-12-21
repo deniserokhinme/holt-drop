@@ -40,11 +40,13 @@
             android:paddingEnd="40dp"
             android:paddingBottom="40dp">
 
-            <!-- Left: name, tagline, details -->
+            <!-- Left: name, tagline, details. No clipping: the focused pill grows ("lift") past the edge. -->
             <LinearLayout
                 android:id="@+id/left_col"
                 android:layout_width="360dp"
                 android:layout_height="match_parent"
+                android:clipChildren="false"
+                android:clipToPadding="false"
                 android:orientation="vertical">
 
                 <TextView
@@ -74,11 +76,27 @@
                     android:textColor="@color/holt_details"
                     android:textSize="14sp" />
 
-                <Button
-                    android:id="@+id/licenses"
-                    style="@style/Holt.Pill"
+                <!-- About: updates from GitHub and the licences. -->
+                <LinearLayout
+                    android:id="@+id/about_row"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="@string/licenses" />
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/updates"
+                        style="@style/Holt.Pill"
+                        android:text="@string/update_check" />
+
+                    <Button
+                        android:id="@+id/licenses"
+                        style="@style/Holt.Pill"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/licenses" />
+                </LinearLayout>
             </LinearLayout>
 
             <!-- Right: settings and tools -->

@@ -31,6 +31,22 @@
     <string name="licenses">Licenses</string>
     <string name="licenses_title">Licenses</string>
     <string name="licenses_hint">Holt Drop %1$s is open source under the MIT License. Press OK on a card to read its licence.</string>
+    <string name="update_check">Check for updates</string>
+    <string name="update_checking">Checking…</string>
+    <string name="update_available">Update to %1$s</string>
+    <string name="update_latest">You have the latest version (%1$s)</string>
+    <string name="update_title">Holt Drop %1$s</string>
+    <string name="update_sub">You have %1$s%2$s</string>
+    <string name="update_size"> · %1$d MB</string>
+    <string name="update_go">Update</string>
+    <string name="update_retry">Try again</string>
+    <string name="update_later">Later</string>
+    <string name="update_auto_on">Auto-update: On</string>
+    <string name="update_auto_off">Auto-update: Off</string>
+    <string name="update_keeps">Your name, settings and saved devices stay.</string>
+    <string name="update_downloading">Downloading… %1$d%%</string>
+    <string name="update_installing">Installing… Holt Drop will restart.</string>
+    <string name="update_confirm">Android asks to confirm the update. Press Update.</string>
     <string name="license_keys">▲ ▼ scroll · Back close</string>
 
     <string name="receiving_caption">Receiving (press OK to edit)</string>
