@@ -46,11 +46,13 @@ Scroll sideways →
 <table>
   <tr>
     <td><img src="docs/screenshots/main.png" alt="Holt Drop on the TV" width="560"></td>
+    <td><img src="docs/screenshots/settings.png" alt="Settings" width="560"></td>
     <td><img src="docs/screenshots/licenses.png" alt="Licenses" width="560"></td>
     <td><img src="docs/screenshots/license-text.png" alt="A licence opened" width="560"></td>
   </tr>
   <tr>
-    <td>The app on the TV: the name phones see, when to ask, troubleshooting</td>
+    <td>The app on the TV: the name phones see, when to ask, the ports and names</td>
+    <td>Settings: language, Bluetooth, updates, troubleshooting, licences</td>
     <td>Licenses: a card for everything built into the app</td>
     <td>OK on a card opens its licence; ▲ ▼ scroll</td>
   </tr>

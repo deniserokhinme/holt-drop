@@ -26,7 +26,7 @@ android {
         applicationId = "dev.erokhin.holt.drop"
         minSdk = 26
         targetSdk = 35
-        versionName = "2026.1.0"
+        versionName = "2026.1.1"
         versionCode = versionCodeOf(versionName!!)
     }
 
