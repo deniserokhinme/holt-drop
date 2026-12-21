@@ -69,7 +69,7 @@ follows from it (2026.1.0 → 20260100). Releasing: see [the workflows](../.gith
 ## Testing
 Log: `adb logcat -s HoltDrop` (or Android Studio's Logcat filtered by `package:dev.erokhin.holt.drop`).
 
-1. **Opening works at all**: Holt Drop → **Test link** should open Holt Web.
+1. **Opening works at all**: Holt Drop → Settings → Troubleshooting → **Test link** should open Holt Web.
 2. **Quick Share without a phone**, from a computer on the same network
    ([`tools/qs_send.py`](../tools/qs_send.py)); the port is shown under Details:
    ```bash
@@ -90,7 +90,7 @@ Log: `adb logcat -s HoltDrop` (or Android Studio's Logcat filtered by `package:d
 | --- | --- |
 | Phone sends, log says `Opened … (VIEW)`, but nothing appears on the TV | Background start blocked: grant `SYSTEM_ALERT_WINDOW` (setup step 3). |
 | One device sees the TV, another doesn't | That device is on another network: guest Wi-Fi, a different band/SSID, or mobile data. Router "client isolation" also hides it. On Samsung, update Google Play services and Quick Share; on old One UI (before ~6.1) look for a separate "Nearby Share"/Google Quick Share entry in the share sheet. Keep the share sheet open 10–15 s or toggle Wi-Fi. |
-| TV disappears after a while | Check Details: *receiver: not running* → the system killed it (do setup step 4); running but mDNS empty → the record dropped (the watchdog re-announces within 5 min, or press Restart receiver). |
+| TV disappears after a while | Check Details: *receiver: not running* → the system killed it (do setup step 4); running but mDNS empty → the record dropped (the watchdog re-announces within 5 min, or Settings → Troubleshooting → Restart receiver). |
 | LocalSend doesn't list the TV | Same network? Details should say `LocalSend port 53317`; `off: …` means the port is taken (by a LocalSend app on the TV itself, for example). Use **Send to IP** in LocalSend with the TV's address. |
 | A YouTube/Netflix link opens in Holt Web | Logcat `Apps for <url>: []` means no installed app claims that link. Holt Drop needs `QUERY_ALL_PACKAGES` (in the manifest) to see apps that declare links with specific hosts. |
 | TV appears twice | A stale mDNS record from an earlier build/run; reboot the TV once. |

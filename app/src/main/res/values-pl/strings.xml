@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="notification_ready">Gotowy do odbioru przez Quick Share i LocalSend</string>
-    <string name="test_open">Link testowy</string>
-    <string name="overlay_settings">Nakładka</string>
     <string name="overlay_settings_missing">Ten telewizor ukrywa ten ekran. Użyj: adb shell appops set dev.erokhin.holt.drop SYSTEM_ALERT_WINDOW allow</string>
-    <string name="restart">Restart</string>
     <string name="consent_title">Odebrać od %1$s?</string>
     <string name="consent_pin">PIN %1$s – ten sam kod widać na urządzeniu wysyłającym</string>
     <string name="accept">Przyjmij raz</string>
@@ -14,13 +11,9 @@
     <string name="tagline">Wysyłaj linki i pliki z dowolnego telefonu prosto na telewizor przez Quick Share lub LocalSend</string>
     <string name="save">Zapisz</string>
     <string name="name_saved">Zapisano. Telefony pokażą nową nazwę za kilka sekund.</string>
-    <string name="details">Szczegóły:</string>
     <string name="preview_caption">Tak telefony widzą ten telewizor  (OK, by edytować)</string>
     <string name="always_from">Zawsze od %1$s</string>
     <string name="trusted_forgotten">Zapomniano urządzenia – każde zapyta ponownie</string>
-    <string name="ble_on">Bluetooth: wł.</string>
-    <string name="ble_off">Bluetooth: wył.</string>
-    <string name="ble_tv_off">Bluetooth: wył. w TV</string>
     <string name="ble_settings_missing">Włącz Bluetooth w ustawieniach telewizora</string>
     <string name="rename_title">Nazwij ten telewizor</string>
     <string name="rename_hint">Pod tą nazwą telefony znajdą twój telewizor</string>
@@ -29,7 +22,6 @@
     <string name="licenses">Licencje</string>
     <string name="licenses_title">Licencje open source</string>
     <string name="licenses_hint">Holt Drop %1$s to open source na licencji MIT. Naciśnij OK na karcie, by przeczytać licencję.</string>
-    <string name="update_check">Sprawdź aktualizacje</string>
     <string name="update_checking">Sprawdzanie…</string>
     <string name="update_available">Aktualizuj do %1$s</string>
     <string name="update_latest">Masz najnowszą wersję (%1$s)</string>
@@ -55,9 +47,29 @@
     <string name="kind_address">Adres</string>
     <string name="kind_phone">Numer telefonu</string>
 
-    <string name="language">Język</string>
     <string name="language_title">Język</string>
     <string name="language_system">Język telewizora</string>
+
+    <string name="settings">Ustawienia</string>
+    <string name="settings_hint">OK – otwórz, Wstecz – zamknij</string>
+    <string name="details">Szczegóły:</string>
+    <string name="ble_sub_on">Wł.: telefony znajdą telewizor w kilka sekund</string>
+    <string name="ble_sub_off">Wył.: telefony znajdą telewizor tylko przez Wi-Fi</string>
+    <string name="ble_sub_tv_off">Wył. w telewizorze: OK go włącza</string>
+    <string name="updates">Aktualizacje</string>
+    <string name="updates_sub_auto">Wersja %1$s · nowe wersje instalują się same</string>
+    <string name="updates_sub_manual">Wersja %1$s · autoaktualizacja wył.</string>
+    <string name="updates_sub_available">Jest %1$s: OK, by zaktualizować</string>
+    <string name="troubleshooting">Rozwiązywanie problemów</string>
+    <string name="troubleshooting_sub">Link testowy, uprawnienia, restart, szczegóły</string>
+    <string name="licenses_sub">Holt Drop i to, z czego jest zbudowany</string>
+    <string name="test_open">Link testowy</string>
+    <string name="test_open_sub">Otwiera example.com: sprawdza, czy linki otwierają się na telewizorze</string>
+    <string name="overlay_title">Wyświetlanie nad innymi aplikacjami</string>
+    <string name="overlay_allowed">Dozwolone</string>
+    <string name="overlay_missing">Brak zgody: linki i pytanie nie otworzą się w tle</string>
+    <string name="restart">Uruchom odbiornik ponownie</string>
+    <string name="restart_sub">Ogłasza telewizor telefonom od nowa</string>
 
     <string name="receiving_caption">Odbieranie (OK, by edytować)</string>
     <string name="receiving_title">Odbieranie</string>

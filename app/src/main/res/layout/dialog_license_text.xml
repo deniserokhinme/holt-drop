@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- One licence in full, over the cards. ▲ ▼ scroll, Back closes. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/holt_scrim">
@@ -13,6 +14,8 @@
         android:layout_marginEnd="48dp"
         android:layout_marginBottom="28dp"
         android:background="@drawable/bg_sheet"
+        android:clipChildren="false"
+        android:clipToPadding="false"
         android:elevation="8dp"
         android:orientation="vertical"
         android:padding="24dp">
@@ -31,12 +34,20 @@
             android:textColor="@color/holt_sheet_muted"
             android:textSize="12sp" />
 
-        <ScrollView
-            android:id="@+id/license_scroll"
+        <!-- The sheet doesn't clip (so focused Close can grow); this frame clips the scrolled text,
+             since a parent decides whether its children clip. -->
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_marginTop="14dp"
             android:layout_weight="1"
+            android:clipChildren="true"
+            tools:ignore="UselessParent">
+
+        <ScrollView
+            android:id="@+id/license_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
             android:background="@drawable/bg_license_text"
             android:clipChildren="true"
             android:clipToPadding="true"
@@ -58,6 +69,7 @@
                 android:textColor="@color/holt_sheet_soft"
                 android:textSize="11sp" />
         </ScrollView>
+        </FrameLayout>
 
         <LinearLayout
             android:layout_width="match_parent"

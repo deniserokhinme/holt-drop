@@ -19,7 +19,8 @@
 - `opener/Opener.kt` — links → their app (YouTube…) or Holt Web, text → clipboard, files → `ACTION_VIEW`.
 - [`update/`](update/README.md) — new versions from the GitHub releases.
 - [`ui/`](ui/README.md) — the screen: `MainActivity` (settings and status) and its dialogs:
-  `RenameDialog`, `ReceivingDialog`, `LanguageDialog`, `UpdateDialog`, `LicensesDialog`.
+  `RenameDialog`, `ReceivingDialog`, `SettingsDialog` (with Troubleshooting), `LanguageDialog`,
+  `UpdateDialog`, `LicensesDialog`; `Sheet` is the shared layout of the settings sheets.
 - `i18n/Languages.kt` — the app's language, see [Languages](#languages) below.
 - `Prefs.kt` — name, receiving mode, saved devices, Bluetooth, language, updates, the stable
   Quick Share and LocalSend identity.

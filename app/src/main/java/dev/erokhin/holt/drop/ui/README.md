@@ -14,12 +14,17 @@ Holt Drop has a tile on the Google TV home screen. Its screen:
   - *Off*: the TV declines everything.
 
   **Forget saved devices (N)** at the bottom removes every "Always from …"; those devices ask again.
-- **Details**: version, the Quick Share TCP port, the mDNS name, LocalSend's port; below them
+- **Details** (bottom left): the Quick Share TCP port, the mDNS name, LocalSend's port; below them
   what's wrong, if anything (receiver not running, overlay not allowed, the last error).
-- **Check for updates** / **Update to …**: see [Updates](../update/README.md). **Licenses**: a card
-  for everything built into the app; OK on a card opens the full licence. **🌐**: the app's language.
-- **Bluetooth: On / Off**, **Test Link**, **Overlay**, **Restart receiver**: troubleshooting
-  ([Bluetooth](../ble/README.md), [Troubleshooting](../../../../../../../../README.md#troubleshooting)).
+- **Update to …** appears next to Settings when a new version is out: see [Updates](../update/README.md).
+- **⚙ Settings** (bottom right) opens a sheet (`SettingsDialog`, built on `Sheet`):
+  - **Language**: see [Languages](#languages);
+  - **Bluetooth**: on / off, or off on the TV ([Bluetooth](../ble/README.md));
+  - **Updates**: check now, or install the new version ([Updates](../update/README.md));
+  - **Troubleshooting**: **Test link**, **Overlay** (allowed or not; OK opens the system setting),
+    **Restart receiver**, and all the Details lines with the version and Bluetooth
+    ([Troubleshooting](../../../../../../../../README.md#troubleshooting));
+  - **Licenses**: a card for everything built into the app; OK on a card opens the full licence.
 
 ## The accept prompt
 `consent/ConsentActivity`: "Receive from <device>?", what is being sent (files with their size and
@@ -40,6 +45,6 @@ stable ID). Fine on a home network; a device with the same name would also be le
 | File | Saved to the app's cache and opened with `ACTION_VIEW` (photo → Holt Web, video → player, APK → installer, …). |
 
 ## Languages
-English, Deutsch and Polski. **🌐** opens the choice: *TV language* (the default; English when the
+English, Deutsch and Polski. **Settings → Language** opens the choice: *TV language* (the default; English when the
 TV's language isn't one of them) or one of the three, each in its own language. The screen switches
 at once, the notification follows. How it's built: [Code structure → Languages](../README.md#languages).

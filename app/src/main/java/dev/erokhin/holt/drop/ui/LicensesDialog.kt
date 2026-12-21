@@ -2,11 +2,11 @@ package dev.erokhin.holt.drop.ui
 
 import android.app.Activity
 import android.app.Dialog
+import android.graphics.Rect
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
-import android.widget.Space
 import android.widget.TextView
 import dev.erokhin.holt.drop.R
 
@@ -69,29 +69,22 @@ object LicensesDialog {
         val inflater = LayoutInflater.from(dialog.context)
         val gap = (GAP_DP * activity.resources.displayMetrics.density).toInt()
         var first: View? = null
-        NOTICES.chunked(2).forEachIndexed { rowIndex, pair ->
-            val row = LinearLayout(dialog.context).apply {
-                orientation = LinearLayout.HORIZONTAL
-                clipChildren = false
-                clipToPadding = false
+        NOTICES.forEachIndexed { i, notice ->
+            val card = inflater.inflate(R.layout.item_license, cards, false)
+            card.findViewById<TextView>(R.id.license_name).text = notice.name
+            card.findViewById<TextView>(R.id.license_badge).text = notice.license
+            card.findViewById<TextView>(R.id.license_what).text = notice.what
+            card.setOnClickListener { showText(activity, notice) }
+            // The list would stop the focused card right at its edge and cut off the lift; keep a gap.
+            card.setOnFocusChangeListener { v, focused ->
+                if (focused) v.post { v.requestRectangleOnScreen(Rect(0, -gap, v.width, v.height + gap), false) }
             }
-            pair.forEachIndexed { i, notice ->
-                val card = inflater.inflate(R.layout.item_license, row, false)
-                card.findViewById<TextView>(R.id.license_name).text = notice.name
-                card.findViewById<TextView>(R.id.license_badge).text = notice.license
-                card.findViewById<TextView>(R.id.license_what).text = notice.what
-                card.setOnClickListener { showText(activity, notice) }
-                (card.layoutParams as LinearLayout.LayoutParams).marginStart = if (i == 0) 0 else gap
-                row.addView(card)
-                if (first == null) first = card
-            }
-            // An odd count: keep the last card half-width.
-            if (pair.size == 1) row.addView(Space(dialog.context), LinearLayout.LayoutParams(0, 1, 1f).apply { marginStart = gap })
             cards.addView(
-                row,
-                LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
-                    .apply { topMargin = if (rowIndex == 0) 0 else gap },
+                card,
+                LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, card.layoutParams.height)
+                    .apply { topMargin = if (i == 0) 0 else gap },
             )
+            if (first == null) first = card
         }
         dialog.setOnShowListener { first?.requestFocus() }
         dialog.show()

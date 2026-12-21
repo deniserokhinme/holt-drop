@@ -5,16 +5,16 @@
     android:layout_height="match_parent"
     android:background="@color/holt_scrim">
 
+    <!-- As wide as the Settings sheet; one column of cards. Screen-high (the cards don't fit a TV
+         anyway), so only the cards scroll, between the title and Close. -->
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_width="420dp"
+        android:layout_height="match_parent"
         android:layout_gravity="center"
-        android:layout_marginStart="48dp"
-        android:layout_marginTop="32dp"
-        android:layout_marginEnd="48dp"
-        android:layout_marginBottom="32dp"
+        android:layout_marginTop="28dp"
+        android:layout_marginBottom="28dp"
         android:background="@drawable/bg_sheet"
-        android:clipChildren="false"
+        android:clipChildren="true"
         android:clipToPadding="false"
         android:elevation="8dp"
         android:orientation="vertical"
@@ -29,16 +29,23 @@
             style="@style/Holt.SheetHint"
             android:textColor="@color/holt_sheet_soft" />
 
-        <!-- Padding + no clipping so the focused card can grow ("lift") without being cut. -->
+        <!-- Clipped at its own edges (that's the sheet's clipChildren: a parent decides whether its
+             children clip), so scrolled cards don't run over the title or Close. Padding inside lets
+             the focused card grow ("lift") without being cut; the cards end up 6 dp in. -->
         <ScrollView
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_marginTop="12dp"
+            android:layout_marginStart="-6dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginEnd="-6dp"
             android:layout_weight="1"
             android:clipChildren="false"
             android:clipToPadding="false"
             android:fillViewport="false"
-            android:padding="6dp"
+            android:paddingStart="12dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="8dp"
             android:scrollbars="none">
 
             <LinearLayout

@@ -40,7 +40,7 @@
             android:paddingEnd="40dp"
             android:paddingBottom="40dp">
 
-            <!-- Left: name, tagline, details. No clipping: the focused pill grows ("lift") past the edge. -->
+            <!-- Left: name, tagline, details. -->
             <LinearLayout
                 android:id="@+id/left_col"
                 android:layout_width="360dp"
@@ -67,57 +67,22 @@
                     android:layout_weight="1"
                     android:minHeight="24dp" />
 
+                <!-- Ports and names, then whatever is wrong. The rest is in Settings → Troubleshooting. -->
                 <TextView
                     android:id="@+id/details"
                     style="@style/Holt.Text"
                     android:layout_width="match_parent"
                     android:fontFamily="monospace"
-                    android:lineHeight="20dp"
+                    android:lineHeight="25dp"
                     android:textColor="@color/holt_details"
-                    android:textSize="14sp" />
-
-                <!-- About: updates from GitHub, the licences and the app's language. -->
-                <LinearLayout
-                    android:id="@+id/about_row"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:clipChildren="false"
-                    android:clipToPadding="false"
-                    android:orientation="horizontal">
-
-                    <Button
-                        android:id="@+id/updates"
-                        style="@style/Holt.Pill"
-                        android:text="@string/update_check" />
-
-                    <Button
-                        android:id="@+id/licenses"
-                        style="@style/Holt.Pill"
-                        android:layout_marginStart="8dp"
-                        android:text="@string/licenses" />
-
-                    <!-- Just the globe: the row has no room for a word in every language. -->
-                    <ImageButton
-                        android:id="@+id/language"
-                        style="@style/Holt.Pill"
-                        android:layout_width="40dp"
-                        android:layout_marginStart="8dp"
-                        android:contentDescription="@string/language"
-                        android:paddingStart="0dp"
-                        android:paddingEnd="0dp"
-                        android:src="@drawable/ic_language"
-                        android:tint="@color/pill_text"
-                        android:tooltipText="@string/language" />
-                </LinearLayout>
+                    android:textSize="16sp" />
             </LinearLayout>
 
-            <!-- Right: settings and tools -->
+            <!-- Right: the name phones see, and when to ask -->
             <LinearLayout
                 android:id="@+id/right_col"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_weight="1"
                 android:clipChildren="false"
                 android:clipToPadding="false"
                 android:orientation="vertical">
@@ -194,39 +159,53 @@
                     android:layout_width="1dp"
                     android:layout_height="0dp"
                     android:layout_weight="1"
-                    android:minHeight="28dp" />
+                    android:minHeight="24dp" />
 
-                <!-- Troubleshooting -->
+                <!-- Settings (flat; the gear lines up with the cards' edge), and the new version
+                     when there is one. -->
                 <LinearLayout
-                    android:id="@+id/tools_row"
+                    android:id="@+id/actions_row"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:clipChildren="false"
                     android:clipToPadding="false"
+                    android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <Button
-                        android:id="@+id/ble_toggle"
-                        style="@style/Holt.Pill" />
+                    <LinearLayout
+                        android:id="@+id/settings"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:layout_marginStart="-12dp"
+                        android:background="@drawable/bg_flat"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="16dp"
+                        android:stateListAnimator="@animator/focus_lift_card">
+
+                        <ImageView
+                            style="@style/Holt.SettingIcon"
+                            android:layout_width="26dp"
+                            android:layout_height="26dp"
+                            android:src="@drawable/ic_settings" />
+
+                        <TextView
+                            style="@style/Holt.SettingTitle"
+                            android:layout_marginStart="17dp"
+                            android:text="@string/settings"
+                            android:textSize="20sp" />
+                    </LinearLayout>
 
                     <Button
-                        android:id="@+id/test_open"
-                        style="@style/Holt.Pill"
+                        android:id="@+id/update"
+                        style="@style/Holt.Pill.Filled"
                         android:layout_marginStart="8dp"
-                        android:text="@string/test_open" />
-
-                    <Button
-                        android:id="@+id/overlay_settings"
-                        style="@style/Holt.Pill"
-                        android:layout_marginStart="8dp"
-                        android:text="@string/overlay_settings" />
-
-                    <Button
-                        android:id="@+id/restart"
-                        style="@style/Holt.Pill"
-                        android:layout_marginStart="8dp"
-                        android:text="@string/restart" />
+                        android:visibility="gone" />
                 </LinearLayout>
+
             </LinearLayout>
         </LinearLayout>
     </FrameLayout>

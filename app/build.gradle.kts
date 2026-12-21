@@ -57,6 +57,14 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+
+    // The language is picked in the app (Settings → Language): every language has to be in it,
+    // also if it's ever built as an app bundle.
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
 }
 
 // Quick Share protobufs (from NearDrop, originally Chromium) -> Java lite classes.

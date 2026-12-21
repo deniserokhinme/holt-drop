@@ -20,14 +20,13 @@ import dev.erokhin.holt.drop.R
 import dev.erokhin.holt.drop.Status
 import dev.erokhin.holt.drop.ble.BleReceiver
 import dev.erokhin.holt.drop.i18n.Languages
-import dev.erokhin.holt.drop.opener.Opener
-import dev.erokhin.holt.drop.quickshare.TextKind
 import dev.erokhin.holt.drop.service.HoltDropService
 import dev.erokhin.holt.drop.update.Updater
 
 /**
  * The Holt Drop screen on the TV: how phones see the TV (OK renames it), receiving (ask every
- * time / saved devices only / never ask / off), Bluetooth and troubleshooting, and the receiver's details.
+ * time / saved devices only / never ask / off), what's wrong if anything, and Settings ([SettingsDialog]:
+ * language, Bluetooth, updates, troubleshooting, licences). A new version gets its own button.
  */
 class MainActivity : Activity() {
 
@@ -35,13 +34,15 @@ class MainActivity : Activity() {
     private lateinit var previewName: TextView
     private lateinit var askTitle: TextView
     private lateinit var askSub: TextView
-    private lateinit var bleButton: Button
-    private lateinit var updatesButton: Button
+    private lateinit var updateButton: Button
     private val statusListener: (Status.Snapshot) -> Unit = { render(it) }
     private val updateListener: (Updater.State) -> Unit = { renderUpdate(it) }
 
     /** "Check for updates" was pressed: say what the check found. */
     private var manualCheck = false
+
+    /** The open sheets (Settings, Troubleshooting): refreshed whenever the state changes. */
+    internal val sheets = mutableSetOf<() -> Unit>()
 
     override fun attachBaseContext(newBase: Context) = super.attachBaseContext(Languages.wrap(newBase))
 
@@ -52,24 +53,13 @@ class MainActivity : Activity() {
         previewName = findViewById(R.id.preview_name)
         askTitle = findViewById(R.id.ask_title)
         askSub = findViewById(R.id.ask_sub)
-        bleButton = findViewById(R.id.ble_toggle)
 
         val preview = findViewById<View>(R.id.preview_chip)
         preview.setOnClickListener { RenameDialog.show(this, ::saveName) }
         findViewById<View>(R.id.ask_row).setOnClickListener { ReceivingDialog.show(this) { render(Status.current) } }
-        bleButton.setOnClickListener { toggleBluetooth() }
-        findViewById<Button>(R.id.restart).setOnClickListener { HoltDropService.restart(this) }
-        findViewById<Button>(R.id.test_open).setOnClickListener { Opener.openText(this, "https://example.com", TextKind.URL) }
-        findViewById<Button>(R.id.overlay_settings).setOnClickListener { openOverlaySettings() }
-        findViewById<Button>(R.id.licenses).setOnClickListener { LicensesDialog.show(this) }
-        findViewById<View>(R.id.language).setOnClickListener {
-            LanguageDialog.show(this) {
-                HoltDropService.languageChanged(this)
-                recreate()
-            }
-        }
-        updatesButton = findViewById(R.id.updates)
-        updatesButton.setOnClickListener { onUpdatesPressed() }
+        findViewById<View>(R.id.settings).setOnClickListener { SettingsDialog.show(this) }
+        updateButton = findViewById(R.id.update)
+        updateButton.setOnClickListener { onUpdatesPressed() }
         Updater.init(this)
 
         if (resources.configuration.screenWidthDp < WIDE_DP) stackForNarrowScreen()
@@ -118,7 +108,7 @@ class MainActivity : Activity() {
      * On ⇄ off in Holt Drop. If Holt Drop wants Bluetooth but the TV has it off, the button asks the
      * TV to turn it on instead (system dialog, or the Bluetooth settings).
      */
-    private fun toggleBluetooth() {
+    internal fun toggleBluetooth() {
         if (Prefs.bleBeacon(this) && !tvBluetoothOn) {
             turnOnTvBluetooth()
             return
@@ -159,7 +149,7 @@ class MainActivity : Activity() {
     }
 
     /** A newer version known: its window. Otherwise ask GitHub now. */
-    private fun onUpdatesPressed() {
+    internal fun onUpdatesPressed() {
         if (Updater.release != null && Updater.state !is Updater.State.Failed) {
             UpdateDialog.show(this)
         } else {
@@ -168,7 +158,7 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun openOverlaySettings() {
+    internal fun openOverlaySettings() {
         try {
             startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
         } catch (e: Exception) {
@@ -186,35 +176,50 @@ class MainActivity : Activity() {
         askTitle.setText(ask.label)
         askSub.setText(ask.explanation)
 
-        bleButton.setText(
-            when {
-                !Prefs.bleBeacon(this) -> R.string.ble_off
-                tvBluetoothOn -> R.string.ble_on
-                else -> R.string.ble_tv_off
-            },
-        )
+        details.text = getString(R.string.details) + "\n" + details(status, everything = false)
+        sheets.toList().forEach { it() }
+    }
 
-        val overlay = Settings.canDrawOverlays(this)
-        // Two quiet lines normally; problems are added under them.
-        details.text = buildString {
-            appendLine(getString(R.string.details))
-            appendLine("version ${Updater.current}")
-            appendLine("port ${status.port}")
-            appendLine("mDNS ${status.mdnsName ?: "not registered yet"}")
-            appendLine("LocalSend ${status.localSend ?: "not running"}")
-            if (!status.running) appendLine("receiver: not running")
-            if (!overlay) appendLine("overlay: not allowed")
-            status.error?.let { append("error: ").appendLine(it) }
-        }.trimEnd()
+    /**
+     * The receiver's state as technical lines (English on purpose): ports and names, then what's
+     * wrong. With [everything] (Troubleshooting), the version and Bluetooth too.
+     */
+    internal fun details(status: Status.Snapshot, everything: Boolean): String = buildString {
+        if (everything) appendLine("version ${Updater.current}")
+        appendLine("port ${status.port}")
+        appendLine("mDNS ${status.mdnsName ?: "not registered yet"}")
+        appendLine("LocalSend ${status.localSend ?: "not running"}")
+        if (everything) appendLine("Bluetooth ${status.ble ?: "-"}")
+        if (!status.running) appendLine("receiver: not running")
+        if (!Settings.canDrawOverlays(this@MainActivity)) appendLine("overlay: not allowed")
+        status.error?.let { append("error: ").appendLine(it) }
+    }.trimEnd()
+
+    /** Bluetooth in Settings: on, off, or on in Holt Drop but off on the TV. */
+    internal val bluetoothState: Int
+        get() = when {
+            !Prefs.bleBeacon(this) -> R.string.ble_sub_off
+            tvBluetoothOn -> R.string.ble_sub_on
+            else -> R.string.ble_sub_tv_off
+        }
+
+    /** A new language was picked: the notification follows, the screen comes back in it. */
+    internal fun languageChanged() {
+        HoltDropService.languageChanged(this)
+        recreate()
     }
 
     private fun renderUpdate(state: Updater.State) {
+        // The new version has its own button; checking by hand is in Settings → Updates.
         val release = Updater.release
-        updatesButton.text = when {
-            state is Updater.State.Checking -> getString(R.string.update_checking)
-            release != null && state !is Updater.State.Failed -> getString(R.string.update_available, release.version)
-            else -> getString(R.string.update_check)
+        if (release != null && state !is Updater.State.Failed) {
+            updateButton.text = getString(R.string.update_available, release.version)
+            updateButton.visibility = View.VISIBLE
+        } else {
+            if (updateButton.hasFocus()) findViewById<View>(R.id.settings).requestFocus()
+            updateButton.visibility = View.GONE
         }
+        sheets.toList().forEach { it() }
         if (!manualCheck) return
         when (state) {
             is Updater.State.Available -> {
@@ -267,13 +272,6 @@ class MainActivity : Activity() {
                 .apply { topMargin = px(28) }
         for (id in intArrayOf(R.id.preview_chip, R.id.ask_row)) findViewById<View>(id).layoutParams.width = LinearLayout.LayoutParams.MATCH_PARENT
         findViewById<View>(R.id.mark).visibility = View.GONE
-        findViewById<LinearLayout>(R.id.tools_row).apply {
-            orientation = LinearLayout.VERTICAL
-            for (i in 0 until childCount) {
-                getChildAt(i).layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, px(40))
-                    .apply { topMargin = if (i == 0) 0 else px(8) }
-            }
-        }
     }
 
     // endregion

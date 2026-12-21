@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A sheet of rows (Settings, Troubleshooting, Language): the same look as "Receiving". The rows are
+     added in code; the monospace text under them is only used by Troubleshooting. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/holt_scrim">
+
+    <!-- Scrolls only where the screen is lower than the sheet (it fits a 540 dp TV). -->
+    <ScrollView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:clipToPadding="false"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp"
+        android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="420dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_sheet"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:elevation="8dp"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:id="@+id/sheet_title"
+            style="@style/Holt.SheetTitle" />
+
+        <TextView
+            android:id="@+id/sheet_hint"
+            style="@style/Holt.SheetHint"
+            android:layout_marginBottom="26dp" />
+
+        <LinearLayout
+            android:id="@+id/options"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical" />
+
+        <TextView
+            android:id="@+id/sheet_details"
+            style="@style/Holt.Text"
+            android:layout_width="match_parent"
+            android:layout_marginTop="20dp"
+            android:fontFamily="monospace"
+            android:lineHeight="18dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:textColor="@color/holt_sheet_muted"
+            android:textSize="12sp"
+            android:visibility="gone" />
+    </LinearLayout>
+    </ScrollView>
+</FrameLayout>
