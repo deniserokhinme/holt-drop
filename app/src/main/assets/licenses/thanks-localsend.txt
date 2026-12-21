@@ -1,0 +1,9 @@
+LocalSend is a free, open-source app for sending files and text between devices on the same
+network, for iPhone, iPad, Mac, Windows, Linux and Android: https://localsend.org
+
+Holt Drop's LocalSend receiver follows the public LocalSend protocol
+(https://github.com/localsend/protocol). It was written from that description; no LocalSend code
+is included, so there is no licence to reproduce here. This card is a thank-you to the LocalSend
+team for making the protocol open and documenting it.
+
+Holt Drop is not affiliated with LocalSend.

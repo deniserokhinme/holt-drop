@@ -109,6 +109,7 @@ texts are in [`src/main/assets/licenses`](src/main/assets/licenses).
 - AndroidX: Apache License 2.0.
 - [Instrument Sans](https://github.com/Instrument/instrument-sans) font: SIL Open Font License 1.1.
 - The LocalSend side follows the public [LocalSend protocol](https://github.com/localsend/protocol);
-  no LocalSend code is included.
+  no LocalSend code is included, so there's no licence to show. The app has a thank-you card for
+  it under **Licenses**.
 - Quick Share is a trademark of Google LLC and Samsung Electronics. Holt Drop is not affiliated
   with Google, Samsung, Apple or LocalSend.

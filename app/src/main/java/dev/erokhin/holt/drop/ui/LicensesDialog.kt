@@ -55,6 +55,11 @@ object LicensesDialog {
             listOf("unlicense-neardrop.txt"),
             source = "https://github.com/grishka/NearDrop",
         ),
+        Notice(
+            "LocalSend", "Protocol reference, open source", "Thanks", null,
+            listOf("thanks-localsend.txt"),
+            source = "https://github.com/localsend/protocol",
+        ),
     )
 
     private const val GAP_DP = 10
