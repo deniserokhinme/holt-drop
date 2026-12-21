@@ -12,6 +12,8 @@ object Status {
         val mdnsName: String? = null,
         /** Bluetooth LE: [dev.erokhin.holt.drop.ble.BleReceiver.ADVERTISING] or why not. */
         val ble: String? = null,
+        /** LocalSend: "port 53317" or why it isn't running. */
+        val localSend: String? = null,
         val error: String? = null,
     )
 

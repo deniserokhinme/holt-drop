@@ -191,6 +191,7 @@ class MainActivity : Activity() {
             appendLine("version ${Updater.current}")
             appendLine("port ${status.port}")
             appendLine("mDNS ${status.mdnsName ?: "not registered yet"}")
+        appendLine("LocalSend ${status.localSend ?: "not running"}")
             if (!status.running) appendLine("receiver: not running")
             if (!overlay) appendLine("overlay: not allowed")
             status.error?.let { append("error: ").appendLine(it) }

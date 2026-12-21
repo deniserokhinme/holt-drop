@@ -3,6 +3,7 @@ package dev.erokhin.holt.drop
 import android.content.Context
 import android.os.Build
 import android.provider.Settings
+import dev.erokhin.holt.drop.localsend.LocalSendServer
 import dev.erokhin.holt.drop.quickshare.QsAdvertising
 import java.security.SecureRandom
 import java.util.Base64
@@ -107,6 +108,17 @@ object Prefs {
         val id = QsAdvertising.newEndpointId()
         prefs.edit().putString(KEY_ENDPOINT_ID, id).apply()
         return id
+    }
+
+    private const val KEY_LOCALSEND_FINGERPRINT = "localsend_fingerprint"
+
+    /** Stable LocalSend fingerprint, generated once per install (LocalSend apps remember devices by it). */
+    fun localSendFingerprint(context: Context): String {
+        val prefs = prefs(context)
+        prefs.getString(KEY_LOCALSEND_FINGERPRINT, null)?.let { return it }
+        val fingerprint = LocalSendServer.newFingerprint()
+        prefs.edit().putString(KEY_LOCALSEND_FINGERPRINT, fingerprint).apply()
+        return fingerprint
     }
 
     /** Stable 16 random bytes for the endpoint info, generated once per install. */

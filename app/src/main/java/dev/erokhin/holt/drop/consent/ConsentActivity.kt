@@ -45,7 +45,11 @@ class ConsentActivity : Activity() {
         findViewById<TextView>(R.id.consent_title).text =
             getString(R.string.consent_title, request.device.displayName)
         findViewById<TextView>(R.id.consent_details).text = describe(request)
-        findViewById<TextView>(R.id.consent_pin).text = getString(R.string.consent_pin, request.pin)
+        findViewById<TextView>(R.id.consent_pin).apply {
+            // LocalSend has no PIN.
+            visibility = if (request.pin.isEmpty()) View.GONE else View.VISIBLE
+            text = getString(R.string.consent_pin, request.pin)
+        }
         val accept = findViewById<Button>(R.id.accept)
         accept.setOnClickListener { decide(true); finish() }
         findViewById<Button>(R.id.reject).setOnClickListener { decide(false); finish() }

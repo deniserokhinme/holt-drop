@@ -26,6 +26,7 @@ import dev.erokhin.holt.drop.TAG
 import dev.erokhin.holt.drop.ble.BleReceiver
 import dev.erokhin.holt.drop.consent.ConsentRegistry
 import dev.erokhin.holt.drop.debugLog
+import dev.erokhin.holt.drop.localsend.LocalSendServer
 import dev.erokhin.holt.drop.quickshare.QuickShareServer
 import dev.erokhin.holt.drop.update.Updater
 import java.io.File
@@ -39,6 +40,7 @@ class HoltDropService : Service() {
 
     private val main = Handler(Looper.getMainLooper())
     private var server: QuickShareServer? = null
+    private var localSend: LocalSendServer? = null
     private var multicastLock: WifiManager.MulticastLock? = null
 
     private val incoming by lazy { IncomingHandler(this, main) }
@@ -136,11 +138,33 @@ class HoltDropService : Service() {
         server = qs
         Status.update { it.copy(running = true, port = qs.port, endpointId = qs.endpointId, error = null) }
         mdns.announce(qs.advertisement)
+        startLocalSend(name)
         // Bluetooth: phones find the TV within seconds, and can send with their Wi-Fi off.
         if (Prefs.bleBeacon(this)) startBle(qs) else Status.update { it.copy(ble = "off") }
     }
 
     private fun startBle(qs: QuickShareServer) = ble.start(qs.endpointId, qs.endpointInfoBytes)
+
+    /** LocalSend next to Quick Share: same name, same prompt, same opener. Its failure doesn't stop Quick Share. */
+    private fun startLocalSend(name: String) {
+        val ls = LocalSendServer(
+            alias = name,
+            deviceModel = Build.MODEL,
+            fingerprint = Prefs.localSendFingerprint(this),
+            listener = incoming,
+            downloadDir = File(cacheDir, "received"),
+            log = debugLog,
+        )
+        try {
+            ls.start()
+            localSend = ls
+            Status.update { it.copy(localSend = "port ${LocalSendServer.PORT}") }
+        } catch (e: Exception) {
+            Log.w(TAG, "LocalSend receiver not started", e)
+            ls.stop()
+            Status.update { it.copy(localSend = "off: ${e.message ?: e}") }
+        }
+    }
 
     /** The TV's Bluetooth was switched on or off: follow it right away, not at the next health check. */
     private val bluetoothState = object : BroadcastReceiver() {
@@ -159,6 +183,8 @@ class HoltDropService : Service() {
     private fun stopReceiver() {
         mdns.withdraw()
         ble.stop()
+        localSend?.stop()
+        localSend = null
         server?.stop()
         server = null
         multicastLock?.let { if (it.isHeld) it.release() }
@@ -179,6 +205,8 @@ class HoltDropService : Service() {
             qs == null || mdns.lost || Status.current.error != null -> restartReceiver("watchdog")
             // Bluetooth was off, or the stack dropped us: try again.
             Prefs.bleBeacon(this) && Status.current.ble != BleReceiver.ADVERTISING && ble.missingPermissions().isEmpty() -> startBle(qs)
+            // Port 53317 was taken (e.g. by a LocalSend app on the TV): try again.
+            localSend == null -> startLocalSend(Prefs.deviceName(this))
         }
     }
 
