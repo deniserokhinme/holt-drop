@@ -33,6 +33,23 @@ in plain HTTP (it announces `"protocol": "http"`; LocalSend talks to each device
 Not done: HTTPS (the self-signed certificate mode), PIN, and the download API (`/download`, the
 TV offering files). The LocalSend app hasn't been tried against it yet; the API was tested with curl.
 
+## Sending
+The TV also sends to LocalSend ([Sending from the TV](../ui/README.md#sending-from-the-tv)):
+
+- **Who's around** (`LocalSendPeers`): every other device's multicast message and every
+  `/register` call is remembered; the device list asks with an announcement every few seconds, and
+  a device counts as there for 15 s after its last answer.
+- **Sending** (`LocalSendSender`): `prepare-upload` (waits up to 3 minutes for the other side to
+  accept), then one `upload` per file; a text or link goes as a `.txt` with the text in `preview`,
+  as LocalSend does. 403 → declined, 409 → busy. Cancelling calls `/cancel` (while the phone
+  still asks, without a session: LocalSend then closes its prompt).
+- **HTTPS** (LocalSend apps): the TV accepts exactly the certificate whose SHA-256 is the device's
+  announced fingerprint. LocalSend also wants a certificate from the sender (mutual TLS) and takes
+  its SHA-256 as the sender's fingerprint (403 if `info.fingerprint` differs), so the TV shows its
+  own: a self-signed EC key made once in the Android Keystore (`ClientIdentity`). Devices that
+  announce plain HTTP (another Holt Drop TV) need cleartext traffic, allowed in
+  `res/xml/network_security_config.xml`.
+
 ## Trying it with curl
 ```bash
 TV=http://<tv-ip>:53317/api/localsend/v2
@@ -49,4 +66,6 @@ curl -X POST $TV/prepare-upload -d '{"info":{"alias":"curl","version":"2.1","dev
 ## Files
 - `LocalSendServer.kt` — the HTTP API, sessions, the prompt, writing and checking files.
 - `LocalSendDiscovery.kt` — multicast announce and answers.
+- `LocalSendPeers.kt` — the LocalSend devices seen recently. `LocalSendSender.kt` — sending to one.
+  `ClientIdentity.kt` — the TV's certificate for sending over HTTPS.
 - `Http.kt` — just enough HTTP/1.1: request line, headers, Content-Length and chunked bodies, keep-alive.

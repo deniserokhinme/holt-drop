@@ -17,6 +17,7 @@ import dev.erokhin.holt.drop.update.Updater
  * - Language → [LanguageDialog]
  * - Bluetooth → on / off (or turns the TV's Bluetooth on)
  * - Updates → check now, or the update window when there's a new version
+ * - Send to phone → [ShareDialog]: the settings or the details as a file, to a device nearby
  * - Troubleshooting → test link, restart, the receiver's details
  * - Licenses → [LicensesDialog]
  */
@@ -29,6 +30,7 @@ internal object SettingsDialog {
         val language = sheet.row { LanguageDialog.show(activity) { sheet.dismiss(); activity.languageChanged() } }
         val bluetooth = sheet.row { activity.toggleBluetooth() }
         val updates = sheet.row { activity.onUpdatesPressed() }
+        val send = sheet.row { ShareDialog.showMenu(activity) }
         val troubleshooting = sheet.row { showTroubleshooting(activity) }
         val licenses = sheet.row { LicensesDialog.show(activity) }
 
@@ -42,6 +44,7 @@ internal object SettingsDialog {
             )
             bluetooth.set(activity.getString(R.string.bluetooth), activity.getString(activity.bluetoothState))
             updates.set(activity.getString(R.string.updates), updatesSub(activity))
+            send.set(activity.getString(R.string.send_to_phone), activity.getString(R.string.send_to_phone_sub))
             troubleshooting.set(activity.getString(R.string.troubleshooting), activity.getString(R.string.troubleshooting_sub))
             licenses.set(activity.getString(R.string.licenses), activity.getString(R.string.licenses_sub))
         }

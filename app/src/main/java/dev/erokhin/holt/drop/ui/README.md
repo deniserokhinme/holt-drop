@@ -27,6 +27,9 @@ Holt Drop has a tile on the Google TV home screen. Its screen:
   - **Language**: see [Languages](#languages);
   - **Bluetooth**: on / off, or off on the TV ([Bluetooth](../ble/README.md));
   - **Updates**: check now, or install the new version ([Updates](../update/README.md));
+  - **Send to phone** (`ShareDialog`): **Settings** (a `holt-drop-settings.json`) or **Details**
+    (the Details lines and the recent log, for asking for help), to a device nearby: see
+    [Sending from the TV](#sending-from-the-tv);
   - **Troubleshooting**: **Test link**, **Restart receiver**, and all the Details lines with the
     version and Bluetooth
     ([Troubleshooting](../../../../../../../../README.md#troubleshooting));
@@ -49,6 +52,23 @@ stable ID). Fine on a home network; a device with the same name would also be le
 | Link (or text that contains a link) | Opens in the **app made for it** if one is installed (YouTube links → YouTube, Netflix → Netflix, …: any non-browser app that claims the link). Otherwise in **Holt Web** if installed (`dev.erokhin.holt.web`), otherwise in the default browser. Google TV's built-in "no browser" stub would swallow plain web links, which is why Holt Web is preferred. |
 | Plain text without a link | Copied to the TV's **clipboard** with a toast. Paste it in Holt Web: the address/search field offers "Paste from clipboard", or hold OK in a page field → Paste. |
 | File | Saved to the app's cache and opened with `ACTION_VIEW` (photo → Holt Web, video → player, APK → installer, …). |
+| Holt Drop settings file | **Apply these settings?** (`ImportDialog`) with what would change (name, receiving, Bluetooth, language, auto-update, new saved devices); nothing changes without **Apply**. Saved devices are added, never removed. |
+
+## Sending from the TV
+Holt Drop is a Share target: in any TV app that shares (a file manager, a gallery, a browser),
+Share → **Holt Drop**. Settings → Send to phone opens the same window (`SendActivity`).
+
+- **Devices nearby** fill in as they're found (each protocol's client, merged by `send/Finder`):
+  - Android phones with Quick Share visible to **everyone** (visibility *Contacts* only works
+    between Google accounts). The TV sends the Bluetooth "wake up" that the phone's own share sheet
+    sends, so phones nearby start announcing themselves; that needs the Bluetooth permission;
+  - phones and computers with **LocalSend** open (they answer the TV's announcement).
+
+  A device with both is one row; Quick Share is tried first, LocalSend if Quick Share fails
+  before the phone has seen the offer (never twice for the same offer).
+- **OK** sends. The row shows what happens: *Accept it on the phone · PIN 1234* (Quick Share, the
+  same PIN as on the phone), the percentage, then *✓ Sent*, *Declined on the device* or *Didn't
+  work: OK tries again*. OK on a row that's sending cancels. One device at a time.
 
 ## Languages
 English, Deutsch and Polski. **Settings → Language** opens the choice: *TV language* (the default; English when the

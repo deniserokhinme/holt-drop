@@ -2,25 +2,45 @@
 
 # Code structure
 
-- [`quickshare/`](quickshare/README.md) — the Quick Share receiver, pure JVM (no Android imports,
-  runs on a desktop): TCP server, UKEY2, encryption, frames, incoming files.
+- [`quickshare/`](quickshare/README.md) — Quick Share, pure JVM (no Android imports, runs on a
+  desktop): the receiver (TCP server, UKEY2, encryption, frames, incoming files) and
+  `QuickShareSender`, the sending side.
 - [`ble/`](ble/README.md) — Bluetooth LE: advertising, GATT server, Nearby's Weave socket as a
   Quick Share transport.
-- [`localsend/`](localsend/README.md) — the LocalSend receiver: multicast discovery and the HTTP API,
-  on the same listener interface as Quick Share (`quickshare/Model.kt`).
+- [`localsend/`](localsend/README.md) — LocalSend: multicast discovery and the HTTP API, on the same
+  listener interface as Quick Share (`quickshare/Model.kt`); `LocalSendPeers` (who's around) and
+  `LocalSendSender` for sending.
+- `protocol/` — the protocols on Android, one shape for both:
+  - `Protocol` — `createServer(ctx, listener)` and `createClient(ctx)`; `Protocols.all` lists them
+    in the order a device with several is tried (Quick Share, then LocalSend);
+  - `Server` — receiving: `start`, `stop`, `needsRestart` (the watchdog);
+  - `Client` — sending: `discover`, `stop`, `send`, `abort`; it finds `Peer`s;
+  - `DeviceContext` — the TV as every protocol presents it: name, model, Quick Share endpoint ID,
+    LocalSend fingerprint, where received files go (read from `Prefs` on each use);
+  - `QuickShareProtocol` — server: the TCP receiver, mDNS, the Bluetooth beacon; client: mDNS
+    browsing, the Bluetooth wake-up for phones, `QuickShareSender`;
+  - `LocalSendProtocol` — server: `LocalSendServer`; client: `LocalSendPeers`, `LocalSendSender`
+    with the TV's certificate.
+- `send/` — sending from the TV ([the app on the TV → Sending](ui/README.md#sending-from-the-tv)):
+  `Outgoing` (what to send, the result), `Finder` (merges the clients' devices: the same name at
+  the same address is one row with several routes).
+- `share/SettingsFile` — the settings as a `.json` to send to another TV, and reading it back.
 - `service/` — the always-on part:
-  - `HoltDropService` — foreground service: runs Quick Share, LocalSend, mDNS and Bluetooth;
-  - `MdnsAnnouncer` — NsdManager registration without duplicates;
+  - `HoltDropService` — foreground service: starts every protocol's server, holds the multicast
+    lock, the notification and the update check;
+  - `MdnsAnnouncer` — NsdManager registration without duplicates (used by Quick Share's server);
   - `StayVisible` — re-announces after network changes and wake-up, 5-minute health check;
   - `IncomingHandler` — decline when receiving is off, ask or not (`Prefs.needsConsent`), then hand
-    what arrived to the `Opener`;
+    what arrived to the `Opener` (a Holt Drop settings file opens "Apply these settings?" instead);
   - `BootReceiver` — starts after reboot and after updates.
 - `consent/` — the "Receive from <device>?" prompt and the pending decisions (60 s timeout).
 - `opener/Opener.kt` — links → their app (YouTube…) or Holt Web, text → clipboard, files → `ACTION_VIEW`.
 - [`update/`](update/README.md) — new versions from the GitHub releases.
 - [`ui/`](ui/README.md) — the screen: `MainActivity` (settings and status) and its dialogs:
   `RenameDialog`, `ReceivingDialog`, `SettingsDialog` (with Troubleshooting), `LanguageDialog`,
-  `UpdateDialog`, `LicensesDialog`; `Sheet` is the shared layout of the settings sheets.
+  `UpdateDialog`, `LicensesDialog`, `ShareDialog` (Send to phone), `ImportDialog`;
+  `Sheet` is the shared layout of the settings sheets. `SendActivity` is the Share target: the
+  device list for what other apps send.
 - `i18n/Languages.kt` — the app's language, see [Languages](#languages) below.
 - `Prefs.kt` — name, receiving mode, saved devices, Bluetooth, language, updates, the stable
   Quick Share and LocalSend identity.

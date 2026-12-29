@@ -88,16 +88,22 @@ internal class SecureChannel private constructor(
         private val SECURE_MESSAGE_SALT = QsCrypto.sha256("SecureMessage".toByteArray())
 
         /** Keys from the receiver's (server's) point of view. */
-        fun forServer(nextProtocolSecret: ByteArray): SecureChannel {
+        fun forServer(nextProtocolSecret: ByteArray): SecureChannel = create(nextProtocolSecret, server = true)
+
+        /** Keys from the sender's (client's) point of view: the same keys, the other way round. */
+        fun forClient(nextProtocolSecret: ByteArray): SecureChannel = create(nextProtocolSecret, server = false)
+
+        private fun create(nextProtocolSecret: ByteArray, server: Boolean): SecureChannel {
             val d2dClient = QsCrypto.hkdf(nextProtocolSecret, D2D_SALT, "client".toByteArray(), 32)
             val d2dServer = QsCrypto.hkdf(nextProtocolSecret, D2D_SALT, "server".toByteArray(), 32)
             fun key(ikm: ByteArray, info: String) =
                 QsCrypto.hkdf(ikm, SECURE_MESSAGE_SALT, info.toByteArray(), 32)
+            val (theirs, ours) = if (server) d2dClient to d2dServer else d2dServer to d2dClient
             return SecureChannel(
-                decryptKey = key(d2dClient, "ENC:2"),
-                receiveHmacKey = key(d2dClient, "SIG:1"),
-                encryptKey = key(d2dServer, "ENC:2"),
-                sendHmacKey = key(d2dServer, "SIG:1"),
+                decryptKey = key(theirs, "ENC:2"),
+                receiveHmacKey = key(theirs, "SIG:1"),
+                encryptKey = key(ours, "ENC:2"),
+                sendHmacKey = key(ours, "SIG:1"),
             )
         }
     }

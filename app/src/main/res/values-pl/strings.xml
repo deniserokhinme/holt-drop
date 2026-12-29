@@ -67,6 +67,48 @@
     <string name="restart">Uruchom odbiornik ponownie</string>
     <string name="restart_sub">Ogłasza telewizor telefonom od nowa</string>
 
+    <string name="send_to_phone">Wyślij na telefon</string>
+    <string name="send_to_phone_sub">Ustawienia lub szczegóły, na telefon lub inny telewizor</string>
+    <string name="send_hint">Co wysłać. Potem: urządzenie w pobliżu. OK — wybierz, Wstecz — zamknij</string>
+    <string name="send_settings_sub">Nazwa, odbiór, zapisane urządzenia: na zapas lub dla innego telewizora</string>
+    <string name="send_details">Szczegóły do pomocy</string>
+    <string name="send_details_sub">Wersja, stan i ostatni log, do zgłoszenia błędu</string>
+
+    <string name="send_title">Wyślij</string>
+    <string name="send_preparing">Przygotowanie…</string>
+    <string name="send_nothing">Nic, co Holt Drop może wysłać</string>
+    <string name="send_help">Telefony pojawiają się tu z otwartym LocalSend albo z Quick Share widocznym dla wszystkich. OK wysyła, ponowne OK przerywa.</string>
+    <string name="send_searching">Szukanie urządzeń…</string>
+    <string name="send_one_at_a_time">Jedno urządzenie naraz</string>
+    <string name="send_waiting">Łączenie…</string>
+    <string name="send_waiting_pin">Zaakceptuj na telefonie · PIN %1$s</string>
+    <string name="send_progress">Wysyłanie… %1$d%% · OK przerywa</string>
+    <string name="send_sent">✓ Wysłano</string>
+    <string name="send_declined">Odrzucone na urządzeniu</string>
+    <string name="send_busy">Zajęte: spróbuj za chwilę</string>
+    <string name="send_failed">Nie udało się: OK próbuje ponownie</string>
+    <string name="send_cancelled">Przerwano</string>
+    <plurals name="send_files">
+        <item quantity="one">%d plik</item>
+        <item quantity="few">%d pliki</item>
+        <item quantity="many">%d plików</item>
+        <item quantity="other">%d pliku</item>
+    </plurals>
+
+    <string name="import_title">Zastosować te ustawienia?</string>
+    <string name="import_hint">Ustawienia od: %1$s. Zmieni się:</string>
+    <string name="import_someone">inne urządzenie</string>
+    <string name="import_apply">Zastosuj</string>
+    <string name="import_apply_sub">Telefony zobaczą zmianę w kilka sekund</string>
+    <string name="import_same">Ten telewizor ma już te ustawienia</string>
+    <string name="import_done">Ustawienia zastosowane</string>
+    <string name="import_name">Nazwa</string>
+    <string name="import_tv_name">nazwa telewizora</string>
+    <string name="import_auto_update">Automatyczne aktualizacje</string>
+    <string name="import_saved">Zapisane urządzenia</string>
+    <string name="value_on">Wł.</string>
+    <string name="value_off">Wył.</string>
+
     <string name="setup">Konfiguracja</string>
     <string name="setup_hint">Czego Holt Drop potrzebuje od telewizora. OK otwiera ustawienie, Wstecz wraca tutaj.</string>
     <string name="setup_sub_done">Wszystko dozwolone</string>

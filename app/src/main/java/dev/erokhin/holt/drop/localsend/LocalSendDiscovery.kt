@@ -14,7 +14,8 @@ import kotlin.concurrent.thread
 
 /**
  * LocalSend discovery: UDP multicast on 224.0.0.167:53317. We announce ourselves when we start,
- * and answer every sender's announcement so it lists the TV right away.
+ * and answer every sender's announcement so it lists the TV right away. Whoever announces itself
+ * goes into [LocalSendPeers], for sending from the TV.
  * Needs a Wi-Fi multicast lock (held by the service).
  */
 internal class LocalSendDiscovery(
@@ -45,6 +46,7 @@ internal class LocalSendDiscovery(
         }
         socket = s
         running.set(true)
+        LocalSendPeers.announce = { send(info(true)) }
         thread(name = "localsend-discovery", isDaemon = true) { receiveLoop(s) }
         thread(name = "localsend-announce", isDaemon = true) {
             // Like the LocalSend app: a few times, in case the first packet gets lost.
@@ -58,9 +60,13 @@ internal class LocalSendDiscovery(
 
     fun stop() {
         running.set(false)
+        LocalSendPeers.announce = null
         runCatching { socket?.close() }
         socket = null
     }
+
+    /** When each device's "is looking" was last logged (only the receive thread touches it). */
+    private val lastLogged = HashMap<String, Long>()
 
     private fun receiveLoop(s: MulticastSocket) {
         val buf = ByteArray(64 * 1024)
@@ -74,8 +80,17 @@ internal class LocalSendDiscovery(
             }
             val json = runCatching { JSONObject(String(packet.data, packet.offset, packet.length, Charsets.UTF_8)) }.getOrNull() ?: continue
             if (json.optString("fingerprint") == fingerprint) continue // our own announcement
+            packet.address.hostAddress?.let { LocalSendPeers.seen(json, it) } // somewhere to send to
             if (json.optBoolean("announce", json.optBoolean("announcement", false))) {
-                log.log("LocalSend: ${json.optString("alias")} (${packet.address.hostAddress}) is looking")
+                // A send window (Holt Drop's own, on another TV) asks every few seconds: once a
+                // minute per device in the log, or it crowds out everything else.
+                val who = "${json.optString("alias")} (${packet.address.hostAddress})"
+                val now = System.currentTimeMillis()
+                if (now - (lastLogged[who] ?: 0L) > LOG_EVERY_MS) {
+                    lastLogged.values.removeAll { now - it > LOG_EVERY_MS } // only the recent ones matter
+                    lastLogged[who] = now
+                    log.log("LocalSend: $who is looking")
+                }
                 send(info(false))
             }
         }
@@ -101,5 +116,6 @@ internal class LocalSendDiscovery(
 
     companion object {
         const val GROUP = "224.0.0.167"
+        private const val LOG_EVERY_MS = 60_000L
     }
 }

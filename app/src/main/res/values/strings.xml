@@ -73,6 +73,49 @@
     <string name="restart">Restart receiver</string>
     <string name="restart_sub">Announces the TV to phones again</string>
 
+    <!-- Send to phone: the settings or the details, to a device nearby -->
+    <string name="send_to_phone">Send to phone</string>
+    <string name="send_to_phone_sub">The settings or the details, to a phone or another TV</string>
+    <string name="send_hint">What to send. Then: a device nearby. OK — choose, Back — close</string>
+    <string name="send_settings_sub">Name, receiving, saved devices: to keep, or for another TV</string>
+    <string name="send_details">Details for help</string>
+    <string name="send_details_sub">Version, state and the recent log, for a bug report</string>
+
+    <!-- Send: what another app shared to Holt Drop, to a device nearby -->
+    <string name="send_title">Send</string>
+    <string name="send_preparing">Preparing…</string>
+    <string name="send_nothing">Nothing Holt Drop can send</string>
+    <string name="send_help">Phones show up here with LocalSend open, or with Quick Share visible to everyone. OK sends, OK again cancels.</string>
+    <string name="send_searching">Looking for devices…</string>
+    <string name="send_one_at_a_time">One device at a time</string>
+    <string name="send_waiting">Connecting…</string>
+    <string name="send_waiting_pin">Accept it on the phone · PIN %1$s</string>
+    <string name="send_progress">Sending… %1$d%% · OK cancels</string>
+    <string name="send_sent">✓ Sent</string>
+    <string name="send_declined">Declined on the device</string>
+    <string name="send_busy">Busy: try again in a moment</string>
+    <string name="send_failed">Didn\'t work: OK tries again</string>
+    <string name="send_cancelled">Cancelled</string>
+    <plurals name="send_files">
+        <item quantity="one">%d file</item>
+        <item quantity="other">%d files</item>
+    </plurals>
+
+    <!-- A settings file arrived -->
+    <string name="import_title">Apply these settings?</string>
+    <string name="import_hint">Settings from %1$s. These would change:</string>
+    <string name="import_someone">another device</string>
+    <string name="import_apply">Apply</string>
+    <string name="import_apply_sub">Phones see the change in a few seconds</string>
+    <string name="import_same">This TV already has these settings</string>
+    <string name="import_done">Settings applied</string>
+    <string name="import_name">Name</string>
+    <string name="import_tv_name">the TV\'s name</string>
+    <string name="import_auto_update">Auto-update</string>
+    <string name="import_saved">Saved devices</string>
+    <string name="value_on">On</string>
+    <string name="value_off">Off</string>
+
     <!-- Setup: the permissions, from the app instead of adb -->
     <string name="setup">Setup</string>
     <string name="setup_hint">What Holt Drop needs from the TV. OK opens the TV\'s setting, Back comes back here.</string>

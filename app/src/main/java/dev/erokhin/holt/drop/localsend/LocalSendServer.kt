@@ -46,6 +46,9 @@ class LocalSendServer(
     private var serverSocket: ServerSocket? = null
     private var discovery: LocalSendDiscovery? = null
     private val running = AtomicBoolean(false)
+
+    /** Open client connections: closed on [stop], or a kept-alive one would still reach this instance. */
+    private val clients = java.util.concurrent.ConcurrentHashMap.newKeySet<Socket>()
     private val random = SecureRandom()
     private val lock = Any()
 
@@ -78,6 +81,7 @@ class LocalSendServer(
         discovery = null
         runCatching { serverSocket?.close() }
         serverSocket = null
+        clients.toList().forEach { runCatching { it.close() } }
         synchronized(lock) { session?.let { endSession(it, IOException("receiver stopped")) } }
     }
 
@@ -109,6 +113,8 @@ class LocalSendServer(
     }
 
     private fun serve(client: Socket) {
+        clients += client
+        if (!running.get()) runCatching { client.close() }
         client.use {
             runCatching { it.soTimeout = READ_TIMEOUT_MS }
             val input = it.getInputStream().buffered()
@@ -130,7 +136,9 @@ class LocalSendServer(
             } catch (e: SocketException) {
                 // The sender went away.
             } catch (e: IOException) {
-                log.log("LocalSend: connection from ${it.inetAddress.hostAddress}: $e")
+                if (running.get()) log.log("LocalSend: connection from ${it.inetAddress.hostAddress}: $e")
+            } finally {
+                clients -= client
             }
         }
     }
@@ -138,7 +146,11 @@ class LocalSendServer(
     private fun route(request: HttpRequest, ip: String): Pair<Int, String?> {
         val path = request.path.removePrefix("/api/localsend/v2").removePrefix("/api/localsend/v1")
         return when (request.method to path) {
-            "POST" to "/register" -> 200 to info().toString()
+            "POST" to "/register" -> {
+                // A LocalSend app answering our announcement: a device the TV can send to.
+                runCatching { LocalSendPeers.seen(JSONObject(String(request.readBody(), Charsets.UTF_8)), ip) }
+                200 to info().toString()
+            }
             "GET" to "/info" -> 200 to info().toString()
             "POST" to "/info" -> 200 to info().toString()
             "POST" to "/prepare-upload" -> prepareUpload(JSONObject(String(request.readBody(), Charsets.UTF_8)), ip)
