@@ -147,4 +147,10 @@
         <item name="android:colorAccent">@color/holt_focus</item>
         <item name="android:fontFamily">@font/instrument_sans_medium</item>
     </style>
+
+    <!-- The Send screen: a sheet over whatever app shared to Holt Drop. -->
+    <style name="Theme.HoltDrop.Send" parent="Theme.HoltDrop.Sheet">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.Translucent</item>
+    </style>
 </resources>

@@ -5,7 +5,7 @@
 Each document lives next to the code it describes.
 
 ### Using it
-- [The app on the TV](src/main/java/dev/erokhin/holt/drop/ui/README.md) — the screen, the accept prompt, what happens to what arrives, languages.
+- [The app on the TV](src/main/java/dev/erokhin/holt/drop/ui/README.md) — the screen, the accept prompt, what happens to what arrives, sending from the TV, languages.
 - [Quick Share](src/main/java/dev/erokhin/holt/drop/quickshare/README.md) — sending from Android phones, how the TV stays visible.
 - [LocalSend](src/main/java/dev/erokhin/holt/drop/localsend/README.md) — sending from iPhone, Mac, Windows and Linux.
 - [Bluetooth](src/main/java/dev/erokhin/holt/drop/ble/README.md) — finding the TV in seconds, sending without Wi-Fi.
@@ -69,6 +69,10 @@ follows from it (2026.1.0 → 20260100). Releasing: see [the workflows](../.gith
 ## Testing
 Log: `adb logcat -s HoltDrop` (or Android Studio's Logcat filtered by `package:dev.erokhin.holt.drop`).
 
+**Unit tests**: `./gradlew testDebugUnitTest`. `SendLoopbackTest` sends with both senders to
+Holt Drop's own receivers on localhost (Quick Share: files, a link, declined; LocalSend: files,
+text, declined). Remove any `adb forward tcp:53317` first, or LocalSend's part goes to the emulator.
+
 1. **Opening works at all**: Holt Drop → Settings → Troubleshooting → **Test link** should open Holt Web.
 2. **Quick Share without a phone**, from a computer on the same network
    ([`tools/qs_send.py`](../tools/qs_send.py)); the port is shown under Details:
@@ -83,6 +87,8 @@ Log: `adb logcat -s HoltDrop` (or Android Studio's Logcat filtered by `package:d
    On an emulator, `adb forward tcp:53317 tcp:53317` first.
 4. **Android phone**: same Wi-Fi, Share → Quick Share → the TV's name. Compare the PIN.
 5. **iPhone / Mac**: LocalSend → the TV's name.
+6. **Sending from the TV**: `adb shell am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT https://example.com`
+   opens the device list; a phone with LocalSend open or Quick Share visible to everyone should appear.
 
 ## Troubleshooting
 

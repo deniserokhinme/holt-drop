@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sending to LocalSend devices that announce "protocol": "http" (another Holt Drop TV, for one)
+     means plain HTTP to a home-network address nobody knows in advance, so cleartext can't be
+     limited to some domains. Everything on the internet (updates) is HTTPS anyway. -->
+<network-security-config xmlns:tools="http://schemas.android.com/tools">
+    <base-config
+        cleartextTrafficPermitted="true"
+        tools:ignore="InsecureBaseConfiguration" />
+</network-security-config>

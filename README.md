@@ -31,6 +31,10 @@ YouTube, a page in [Holt Web](https://github.com/deniserokhinme/holt-web), a pho
   text goes to the TV's clipboard; files open with the TV's default app.
 - **You decide what comes in**: ask every time, only for new devices, never, or receiving off.
   "Always from …" remembers a device.
+- **Send from the TV**: Share in any TV app → Holt Drop → a phone or computer nearby. It goes over
+  Quick Share or LocalSend, whichever that device has.
+- **Move your settings to another TV**: Settings → Send to phone → Settings → the other TV (it's
+  in the list too); it shows what would change and applies it on OK.
 - **Your name for the TV**, as phones show it.
 - **Set up on the TV**: Holt Drop walks you through its permissions; adb only where a TV has no
   setting for one.

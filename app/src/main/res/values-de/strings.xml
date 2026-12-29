@@ -67,6 +67,46 @@
     <string name="restart">Empfänger neu starten</string>
     <string name="restart_sub">Meldet den Fernseher neu bei den Handys an</string>
 
+    <string name="send_to_phone">Ans Handy senden</string>
+    <string name="send_to_phone_sub">Die Einstellungen oder die Details, an ein Handy oder einen anderen Fernseher</string>
+    <string name="send_hint">Was senden. Dann: ein Gerät in der Nähe. OK — wählen, Zurück — schließen</string>
+    <string name="send_settings_sub">Name, Empfang, gespeicherte Geräte: zum Aufheben oder für einen anderen Fernseher</string>
+    <string name="send_details">Details für Hilfe</string>
+    <string name="send_details_sub">Version, Zustand und das aktuelle Log, für einen Fehlerbericht</string>
+
+    <string name="send_title">Senden</string>
+    <string name="send_preparing">Wird vorbereitet…</string>
+    <string name="send_nothing">Nichts, was Holt Drop senden kann</string>
+    <string name="send_help">Handys erscheinen hier mit geöffnetem LocalSend oder mit Quick Share für alle sichtbar. OK sendet, OK noch einmal bricht ab.</string>
+    <string name="send_searching">Suche nach Geräten…</string>
+    <string name="send_one_at_a_time">Ein Gerät nach dem anderen</string>
+    <string name="send_waiting">Verbinden…</string>
+    <string name="send_waiting_pin">Auf dem Handy annehmen · PIN %1$s</string>
+    <string name="send_progress">Wird gesendet… %1$d%% · OK bricht ab</string>
+    <string name="send_sent">✓ Gesendet</string>
+    <string name="send_declined">Auf dem Gerät abgelehnt</string>
+    <string name="send_busy">Beschäftigt: gleich noch einmal versuchen</string>
+    <string name="send_failed">Hat nicht geklappt: OK versucht es noch einmal</string>
+    <string name="send_cancelled">Abgebrochen</string>
+    <plurals name="send_files">
+        <item quantity="one">%d Datei</item>
+        <item quantity="other">%d Dateien</item>
+    </plurals>
+
+    <string name="import_title">Diese Einstellungen übernehmen?</string>
+    <string name="import_hint">Einstellungen von %1$s. Das würde sich ändern:</string>
+    <string name="import_someone">einem anderen Gerät</string>
+    <string name="import_apply">Übernehmen</string>
+    <string name="import_apply_sub">Handys sehen die Änderung in wenigen Sekunden</string>
+    <string name="import_same">Dieser Fernseher hat diese Einstellungen schon</string>
+    <string name="import_done">Einstellungen übernommen</string>
+    <string name="import_name">Name</string>
+    <string name="import_tv_name">Name des Fernsehers</string>
+    <string name="import_auto_update">Automatische Updates</string>
+    <string name="import_saved">Gespeicherte Geräte</string>
+    <string name="value_on">An</string>
+    <string name="value_off">Aus</string>
+
     <string name="setup">Einrichtung</string>
     <string name="setup_hint">Was Holt Drop vom Fernseher braucht. OK öffnet die Einstellung, Zurück kommt hierher zurück.</string>
     <string name="setup_sub_done">Alles erlaubt</string>

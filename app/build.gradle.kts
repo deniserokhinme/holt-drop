@@ -26,7 +26,7 @@ android {
         applicationId = "dev.erokhin.holt.drop"
         minSdk = 26
         targetSdk = 35
-        versionName = "2026.1.2"
+        versionName = "2026.1.3"
         versionCode = versionCodeOf(versionName!!)
     }
 
@@ -58,6 +58,11 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    // Unit tests run the pure-JVM protocol code (quickshare/, localsend/) on the computer.
+    testOptions {
+        unitTests.isReturnDefaultValues = true
+    }
+
     // The language is picked in the app (Settings → Language): every language has to be in it,
     // also if it's ever built as an app bundle.
     bundle {
@@ -86,4 +91,8 @@ protobuf {
 dependencies {
     implementation("com.google.protobuf:protobuf-javalite:4.28.3")
     implementation("androidx.core:core-ktx:1.13.1")
+
+    testImplementation("junit:junit:4.13.2")
+    // The real org.json (android.jar only has stubs on the computer).
+    testImplementation("org.json:json:20240303")
 }

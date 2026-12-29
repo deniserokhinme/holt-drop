@@ -66,8 +66,21 @@ class MainActivity : Activity() {
         preview.requestFocus()
 
         HoltDropService.start(this)
+        if (intent?.action == ACTION_IMPORT) {
+            // Handled once: a recreated screen (Apply, language) does its usual first-start checks.
+            setIntent(Intent(intent).setAction(Intent.ACTION_MAIN))
+            if (dev.erokhin.holt.drop.share.SettingsFile.pending != null) {
+                ImportDialog.show(this)
+                return
+            }
+        }
         // First start: the Setup sheet (it asks for Bluetooth too), otherwise just Bluetooth.
         if (!SetupDialog.showIfNeeded(this) && Prefs.bleBeacon(this)) askForBluetooth()
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (intent.action == ACTION_IMPORT) ImportDialog.show(this)
     }
 
     override fun onResume() {
@@ -233,7 +246,7 @@ class MainActivity : Activity() {
         }
     }
 
-    private val Prefs.Ask.label: Int
+    internal val Prefs.Ask.label: Int
         get() = when (this) {
             Prefs.Ask.EVERY_TIME -> R.string.ask_every_time
             Prefs.Ask.NEW_DEVICES -> R.string.ask_saved
@@ -271,9 +284,22 @@ class MainActivity : Activity() {
 
     // endregion
 
-    private companion object {
+    companion object {
         /** Narrower than this (dp), the two columns stack. TVs are 960dp wide. */
-        const val WIDE_DP = 720
-        const val REQUEST_BLUETOOTH = 1
+        private const val WIDE_DP = 720
+        private const val REQUEST_BLUETOOTH = 1
+        private const val ACTION_IMPORT = "dev.erokhin.holt.drop.IMPORT"
+
+        /** A settings file arrived ([dev.erokhin.holt.drop.share.SettingsFile.pending]): the screen asks to apply it. */
+        fun showImport(context: Context) {
+            val intent = Intent(context, MainActivity::class.java)
+                .setAction(ACTION_IMPORT)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            try {
+                context.startActivity(intent)
+            } catch (e: Exception) {
+                android.util.Log.w(dev.erokhin.holt.drop.TAG, "Can't show the settings import", e)
+            }
+        }
     }
 }

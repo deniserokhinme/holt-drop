@@ -11,6 +11,8 @@ import dev.erokhin.holt.drop.quickshare.QuickShareListener
 import dev.erokhin.holt.drop.quickshare.RemoteDevice
 import dev.erokhin.holt.drop.quickshare.TextKind
 import dev.erokhin.holt.drop.quickshare.TransferRequest
+import dev.erokhin.holt.drop.share.SettingsFile
+import dev.erokhin.holt.drop.ui.MainActivity
 import java.io.File
 
 /**
@@ -38,6 +40,15 @@ class IncomingHandler(private val context: Context, private val main: Handler) :
     }
 
     override fun onFileReceived(device: RemoteDevice, file: File, offer: FileOffer) {
+        // Holt Drop's own settings file (from "Send to phone" on another TV): asks to apply it.
+        val settings = SettingsFile.read(file)
+        // Kept like any received file (in the cache, which Android clears when space runs low):
+        // Cancel loses nothing.
+        if (settings != null) {
+            SettingsFile.pending = settings to device.name
+            main.post { MainActivity.showImport(context) }
+            return
+        }
         main.post { Opener.openFile(context, file, offer.mimeType) }
     }
 
